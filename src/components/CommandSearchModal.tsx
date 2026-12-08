@@ -38,8 +38,8 @@ export function CommandSearchModal({
       {
         id: 'page-work',
         group: 'Page',
-        title: 'Selected Work Index (8 Projects)',
-        subtitle: 'Filter live, complete, preview, and in-progress builds',
+        title: `Selected Work Index (${PROJECTS.length} Projects)`,
+        subtitle: 'Filter live Vercel systems, complete builds, and case studies',
         onSelect: () => onNavigate('/work'),
       },
       {

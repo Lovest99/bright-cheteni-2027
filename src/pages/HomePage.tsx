@@ -1,4 +1,11 @@
-import { ArrowRight, ArrowUpRight, Command, FileText } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Command,
+  FileText,
+  Maximize2,
+} from 'lucide-react';
 import {
   CAPABILITIES,
   EXPERIENCE_ROLES,
@@ -6,9 +13,12 @@ import {
   HIRING_SNAPSHOT,
   PROFILE,
   PROJECTS,
+  ProjectEntry,
 } from '../data/portfolio';
 import { ResilientImage } from '../components/ResilientImage';
 import { ProjectCardVisual } from '../components/ProjectCardVisual';
+import { LiveSitePreview } from '../components/LiveSitePreview';
+import { LivePreviewModal } from '../components/LivePreviewModal';
 import { TypewriterText } from '../components/TypewriterText';
 import { InteractiveToolkit } from '../components/InteractiveToolkit';
 
@@ -21,7 +31,7 @@ interface HomePageProps {
 const HERO_TYPING_PHRASES = [
   'Working systems.',
   'Full-stack products.',
-  'Inspectable AI tools.',
+  'Production platforms.',
   'Dependable backends.',
 ];
 
@@ -33,17 +43,21 @@ const SNAPSHOT_ROUTES: Record<string, string> = {
 };
 
 const MARQUEE_PHRASES = [
-  'Product → System → Result',
+  'Open to Software Engineering',
+  '10 Live Production Deployments',
+  'TypeScript · React · Next.js · PHP/Laravel · SQL',
   'Built in Zimbabwe · Working Globally',
-  'Full-Stack Products',
-  'Workflow Automation',
-  'Data Systems',
   'Lead Software Engineer',
 ];
 
 export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) {
+  const [previewProject, setPreviewProject] = useState<ProjectEntry | null>(
+    null
+  );
+
   const analytico = PROJECTS[0];
-  const secondaryPair = PROJECTS.slice(1, 3);
+  // Projects 02..10 cover the remaining 8 newly added Vercel systems + Mist Corporate Services (9-card balanced 3x3 showcase)
+  const liveShowcaseGrid = PROJECTS.slice(1, 10);
   const journeyPreview = EXPERIENCE_ROLES.slice(0, 2);
 
   return (
@@ -59,7 +73,10 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   <span className="text-[#0D9488] dark:text-[#34D399] font-semibold">
                     {PROFILE.availability}
                   </span>
-                  <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
+                  <span
+                    className="text-slate-300 dark:text-slate-600"
+                    aria-hidden="true"
+                  >
                     ·
                   </span>
                   <span>{PROFILE.location}</span>
@@ -82,15 +99,21 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                 </p>
 
                 <p className="text-xs font-mono text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
-                  <span>Full-stack products</span>
-                  <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
+                  <span>Full-stack engineering</span>
+                  <span
+                    className="text-slate-300 dark:text-slate-600"
+                    aria-hidden="true"
+                  >
                     ·
                   </span>
-                  <span>Workflow automation</span>
-                  <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
+                  <span>Multi-tenant SaaS &amp; APIs</span>
+                  <span
+                    className="text-slate-300 dark:text-slate-600"
+                    aria-hidden="true"
+                  >
                     ·
                   </span>
-                  <span>Data systems</span>
+                  <span>Applied AI systems</span>
                 </p>
               </div>
 
@@ -101,7 +124,7 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                     onClick={() => onNavigate('/work')}
                     className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
-                    <span>Explore the work</span>
+                    <span>Explore shipped systems</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
 
@@ -110,7 +133,7 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                     onClick={() => onNavigate('/contact')}
                     className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#090C11] dark:text-white bg-white/90 dark:bg-[#0D1117]/90 border border-slate-200 dark:border-slate-700 hover:border-[#090C11] dark:hover:border-slate-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
-                    <span>Discuss a role</span>
+                    <span>Hire or interview Bright</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -232,21 +255,21 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
         </div>
       </div>
 
-      {/* 01. Selected Work · Asymmetric Bento Showcase */}
+      {/* 01. Selected Work · Shipped Systems & Live Landing Page Previews */}
       <section className="py-12 sm:py-14">
         <div className="max-w-[1200px] mx-auto px-6 space-y-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                01. Selected Work · Proof &amp; Interactive Systems
+                01. Shipped Systems · Live Landing Page Previews
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight heading-gradient-primary [text-wrap:balance]">
-                The work, with the evidence.
+                Production builds you can inspect right now.
               </h2>
               <p className="text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                Inspect the interactive Web Worker CSV lab, visit a live client
-                website at mist.co.zw, and review an independent frontend
-                architecture.
+                Real deployed SaaS platforms, multi-role portals, and
+                marketplaces—rendered directly in scaled browser previews with
+                full architecture notes and interactive inspection.
               </p>
             </div>
 
@@ -260,9 +283,9 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
             </button>
           </div>
 
-          {/* Bento Row 1: Full-width Feature Card for Analytico */}
+          {/* Bento Row 1: Full-width Feature Card for Analytico 2.0 + Local Lab */}
           <div className="rounded-2xl bg-[#090C11] text-slate-100 border border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-lg">
-            <div className="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400 tabular-nums">
                   <span className="text-[#38BDF8] font-semibold">
@@ -271,7 +294,7 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   <span aria-hidden="true">·</span>
                   <span className="text-[#34D399]">{analytico.stage}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Interactive Local Demo</span>
+                  <span>analytico-20.vercel.app</span>
                 </div>
 
                 <h3 className="font-display text-2xl sm:text-3xl font-bold heading-gradient-dark">
@@ -279,54 +302,67 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                 </h3>
 
                 <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
-                  {analytico.summary} Built on an isolated Web Worker with a 5 MB
-                  file ceiling, 20,000-row limit, and explicit first-to-last +
-                  ±2σ rules.
+                  {analytico.summary} Separates 20 AI analytics agents from a
+                  deterministic Web Worker CSV engine with explicit 5 MB /
+                  20,000-row boundaries.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => onNavigate('/lab/analytico')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer"
                 >
-                  <span>Launch Analytico Lab</span>
+                  <span>Launch CSV Lab</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate(`/work/${analytico.slug}`)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
+                  onClick={() => setPreviewProject(analytico)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer"
                 >
-                  <span>Read case study</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Preview live site</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('/engineering')}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer"
+                  onClick={() => onNavigate(`/work/${analytico.slug}`)}
+                  className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer"
                 >
-                  <span>Test boundary simulator →</span>
+                  <span>Case study →</span>
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-800 min-h-[240px]">
-              <ProjectCardVisual project={analytico} />
+            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-slate-800 aspect-[16/10] lg:aspect-auto lg:min-h-[290px]">
+              {analytico.caseStudy.liveUrl ? (
+                <LiveSitePreview
+                  project={analytico}
+                  url={analytico.caseStudy.liveUrl}
+                />
+              ) : (
+                <ProjectCardVisual project={analytico} />
+              )}
             </div>
           </div>
 
-          {/* Bento Row 2: Mist Corporate Services + LifeOS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {secondaryPair.map((project) => (
-              <button
+          {/* Bento Row 2: 9-Card Live Production Systems Showcase (8 Remaining Vercel Apps + Mist) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {liveShowcaseGrid.map((project) => (
+              <article
                 key={project.id}
-                type="button"
-                onClick={() => onNavigate(`/work/${project.slug}`)}
-                className="group text-left bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8] rounded-2xl overflow-hidden flex flex-col transition-all duration-150 hover:-translate-y-0.5 shadow-xs cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                className="group bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8] rounded-2xl overflow-hidden flex flex-col transition-all duration-150 hover:-translate-y-0.5 shadow-xs"
               >
-                <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+                {/* Live Landing Page Preview Frame */}
+                <div
+                  onClick={() =>
+                    project.caseStudy.liveUrl
+                      ? setPreviewProject(project)
+                      : onNavigate(`/work/${project.slug}`)
+                  }
+                  className="aspect-[16/10] w-full overflow-hidden bg-slate-950 border-b border-slate-200 dark:border-slate-800 cursor-pointer"
+                >
                   {project.image ? (
                     <ResilientImage
                       src={project.image}
@@ -334,14 +370,20 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                       title={project.title}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
+                  ) : project.caseStudy.liveUrl ? (
+                    <LiveSitePreview
+                      project={project}
+                      url={project.caseStudy.liveUrl}
+                    />
                   ) : (
                     <ProjectCardVisual project={project} />
                   )}
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+                {/* Card Copy & Hiring Signals */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                       <span>{project.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{project.domain}</span>
@@ -351,30 +393,71 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-[#090C11] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#38BDF8] transition-colors">
-                      {project.title}
+                    <h3 className="font-display text-lg font-bold text-[#090C11] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#38BDF8] transition-colors">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(`/work/${project.slug}`)}
+                        className="text-left cursor-pointer hover:underline underline-offset-4"
+                      >
+                        {project.title}
+                      </button>
                     </h3>
+
                     <p className="text-xs font-serif italic text-slate-600 dark:text-slate-400">
                       {project.tagline}
                     </p>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-[#2563EB] dark:text-[#38BDF8]">
-                    <span>
-                      {project.caseStudy.liveUrl
-                        ? 'Open case study & mist.co.zw link'
-                        : 'View case study'}
-                    </span>
-                    <ArrowRight
-                      className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                  <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                      {project.caseStudy.stack.slice(0, 3).join(' · ')}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(`/work/${project.slug}`)}
+                        className="inline-flex items-center gap-1 text-[#2563EB] dark:text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer"
+                      >
+                        <span>Case study</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+
+                      {project.caseStudy.liveUrl && (
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setPreviewProject(project)}
+                            className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#090C11] dark:hover:text-white cursor-pointer"
+                          >
+                            <Maximize2
+                              className="w-3 h-3"
+                              aria-hidden="true"
+                            />
+                            <span>Preview</span>
+                          </button>
+                          <a
+                            href={project.caseStudy.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 text-[#090C11] dark:text-slate-200 hover:text-[#2563EB] dark:hover:text-[#38BDF8]"
+                          >
+                            <span>Live</span>
+                            <ArrowUpRight
+                              className="w-3.5 h-3.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </button>
+              </article>
             ))}
           </div>
         </div>
@@ -387,11 +470,11 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="max-w-2xl space-y-1.5">
                 <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                  02. Capabilities · Built Across the Whole Product
+                  02. Engineering Capabilities · End-to-End Ownership
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight heading-gradient-primary [text-wrap:balance]">
-                  Strategy, interaction and implementation belong in the same
-                  conversation.
+                  Architecture, product sense and reliable execution in one
+                  engineer.
                 </h2>
               </div>
               <button
@@ -444,7 +527,7 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
                   Select a technology to open its verification modal and inspect
-                  real production usage.
+                  production system usage.
                 </p>
               </div>
               <button
@@ -467,16 +550,17 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
               <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                03. The Journey · 2020 → Now
+                03. Career Track · 2020 → Now
               </p>
               <h2 className="font-display text-3xl font-bold tracking-tight heading-gradient-primary [text-wrap:balance]">
                 A path built in parallel.
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Computer Science at NUST gave me the fundamentals. Independent
-                client and product work under Webspect AI &amp; Dev taught me to
-                ship. Leading engineering at Sichel Technologies taught me how
-                to make systems dependable with a team.
+                Computer Science at NUST grounded the algorithms and ML
+                foundations. Building SaaS platforms and client systems under
+                Webspect AI &amp; Dev honed rapid product execution. Leading
+                engineering at Sichel Technologies strengthened code review,
+                mentoring, and team delivery.
               </p>
               <button
                 type="button"
@@ -516,10 +600,10 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                  04. Field Notes
+                  04. Engineering Notes
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold heading-gradient-primary">
-                  Thinking in public.
+                  How I reason about software boundaries.
                 </h2>
               </div>
               <button
@@ -560,6 +644,12 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
           </div>
         </div>
       </section>
+
+      <LivePreviewModal
+        project={previewProject}
+        onClose={() => setPreviewProject(null)}
+        onOpenCaseStudy={(slug) => onNavigate(`/work/${slug}`)}
+      />
     </div>
   );
 }

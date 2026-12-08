@@ -3,10 +3,19 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { PROJECTS, ProjectEntry } from '../data/portfolio';
 import { ResilientImage } from '../components/ResilientImage';
 import { ProjectCardVisual } from '../components/ProjectCardVisual';
+import { LiveSitePreview } from '../components/LiveSitePreview';
 
 interface CaseStudyPageProps {
   slug: string;
   onNavigate: (to: string) => void;
+}
+
+function getHostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
 }
 
 const MIST_JOURNEYS = [
@@ -105,9 +114,11 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                     href={project.caseStudy.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors min-h-[42px]"
+                    className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors min-h-[42px]"
                   >
-                    <span>Visit live website (mist.co.zw)</span>
+                    <span>
+                      Visit live deployment ({getHostname(project.caseStudy.liveUrl)})
+                    </span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 )}
@@ -162,14 +173,26 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
       {/* Editorial Breakdown */}
       <section className="py-10 sm:py-12 bg-white/75 dark:bg-[#0D1117]/75 backdrop-blur-xs">
         <div className="max-w-[1200px] mx-auto px-6 space-y-8">
-          {/* Visual Showcase */}
-          <div className="aspect-[16/9] max-h-[340px] w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090C11] shadow-xs">
+          {/* Interactive Live Landing Page Showcase or Fallback Visual */}
+          <div
+            className={`w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090C11] shadow-xs ${
+              project.caseStudy.liveUrl && !project.image
+                ? 'h-[480px] sm:h-[540px]'
+                : 'aspect-[16/9] max-h-[340px]'
+            }`}
+          >
             {project.image ? (
               <ResilientImage
                 src={project.image}
                 alt={project.imageAlt || project.title}
                 title={project.title}
                 className="w-full h-full object-cover"
+              />
+            ) : project.caseStudy.liveUrl ? (
+              <LiveSitePreview
+                project={project}
+                url={project.caseStudy.liveUrl}
+                mode="interactive"
               />
             ) : (
               <ProjectCardVisual project={project} />
