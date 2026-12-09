@@ -54,6 +54,7 @@ export function PublicCVModal({ open, onClose }: PublicCVModalProps) {
               href={PROFILE.cvPdfUrl}
               target="_blank"
               rel="noreferrer"
+              type="application/pdf"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 border border-slate-700 hover:border-slate-500 rounded-lg transition-colors min-h-[38px]"
             >
               <span>Download Official PDF</span>
@@ -158,7 +159,7 @@ export function PublicCVModal({ open, onClose }: PublicCVModalProps) {
               SELECTED PUBLIC WORK
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[9]].map((p) => (
+              {[PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[4]].map((p) => (
                 <div
                   key={p.id}
                   className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1"

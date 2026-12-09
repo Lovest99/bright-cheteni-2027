@@ -58,6 +58,7 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
                 href={PROFILE.cvPdfUrl}
                 target="_blank"
                 rel="noreferrer"
+                type="application/pdf"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#090C11] dark:text-slate-200 bg-slate-100 dark:bg-[#111620] border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
               >
                 <span>Download Public CV</span>
@@ -187,6 +188,7 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
                 href={PROFILE.cvPdfUrl}
                 target="_blank"
                 rel="noreferrer"
+                type="application/pdf"
                 className="inline-flex items-center gap-1 hover:text-[#090C11] dark:hover:text-white transition-colors"
               >
                 <span>Public CV (PDF)</span>

@@ -50,6 +50,7 @@ export function AboutPage({ onNavigate, onOpenCV }: AboutPageProps) {
                   href={PROFILE.cvPdfUrl}
                   target="_blank"
                   rel="noreferrer"
+                  type="application/pdf"
                   className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />

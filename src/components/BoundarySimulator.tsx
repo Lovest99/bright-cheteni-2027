@@ -128,9 +128,9 @@ export function BoundarySimulator() {
           <div className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
             INTERACTIVE TRUST BOUNDARY SIMULATOR
           </div>
-          <h3 className="font-display text-xl font-bold text-[#090C11] dark:text-white">
+          <h2 className="font-display text-xl font-bold text-[#090C11] dark:text-white">
             Test how the pipeline handles valid vs. bad inputs
-          </h3>
+          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-fit">

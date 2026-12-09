@@ -83,7 +83,7 @@ export function LiveSitePreview({
   return (
     <div className="w-full h-full flex flex-col bg-[#0D1117] text-slate-100 overflow-hidden select-none">
       {/* Crisp Browser Chrome Bar */}
-      <div className="px-3 py-2 bg-[#090C11] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <div className="relative z-20 px-3 py-2 bg-[#090C11] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <Globe className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" aria-hidden="true" />
           <span className="text-[11px] font-mono text-slate-300 truncate">

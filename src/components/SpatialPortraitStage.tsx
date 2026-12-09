@@ -264,6 +264,8 @@ export function SpatialPortraitStage({
           <img
             src={src}
             alt=""
+            decoding="async"
+            aria-hidden="true"
             className="w-full h-full max-h-[330px] lg:max-h-[365px] object-contain object-bottom"
           />
         </div>
@@ -277,6 +279,7 @@ export function SpatialPortraitStage({
             src={src}
             alt={alt}
             loading="eager"
+            fetchPriority="high"
             className="w-full h-full max-h-[335px] lg:max-h-[372px] object-contain object-bottom drop-shadow-[0_18px_22px_rgba(9,12,17,0.18)] dark:drop-shadow-[0_24px_30px_rgba(0,0,0,0.68)]"
           />
         </div>

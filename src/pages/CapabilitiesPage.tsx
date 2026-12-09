@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { CAPABILITIES, FULL_SKILLS_MATRIX } from '../data/portfolio';
 import { TypewriterText } from '../components/TypewriterText';
 import { InteractiveToolkit } from '../components/InteractiveToolkit';
+import { SixCapabilitiesGrid } from '../components/SixCapabilitiesGrid';
 
 interface CapabilitiesPageProps {
   onNavigate: (to: string) => void;
@@ -44,7 +45,7 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
         <div className="max-w-[1200px] mx-auto px-6 space-y-8">
           <header className="space-y-4 max-w-2xl">
             <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-              CAPABILITIES / BRIGHT CHETENI · PRODUCT ENGINEERING
+              CAPABILITIES / BRIGHT CHETENI · FULL-STACK &amp; APPLIED AI
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight [text-wrap:balance]">
               <span className="heading-gradient-primary">
@@ -58,9 +59,9 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
               </span>
             </h1>
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Strategy, interface design, and full-stack implementation belong
-              in the same conversation—whether leading a team at Sichel
-              Technologies or shipping client products independently.
+              Frontend, backend, relational databases, AI systems, agentic
+              workflows, and production deployment—executed coherently across
+              team leadership and independent SaaS builds.
             </p>
           </header>
 
@@ -83,11 +84,24 @@ export function CapabilitiesPage({ onNavigate }: CapabilitiesPageProps) {
         </div>
       </section>
 
-      {/* Pillars + Interactive Stack */}
+      {/* 6 Core Domains + 3 Pillars + Interactive Stack */}
       <section className="py-12 sm:py-14 bg-white/75 dark:bg-[#0D1117]/75 backdrop-blur-xs">
-        <div className="max-w-[1200px] mx-auto px-6 space-y-10">
+        <div className="max-w-[1200px] mx-auto px-6 space-y-12">
+          {/* 6 Engineering Capability Domains */}
+          <div className="space-y-5">
+            <div className="space-y-1 max-w-2xl">
+              <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
+                SIX CORE ENGINEERING DOMAINS
+              </p>
+              <h2 className="font-display text-3xl font-bold heading-gradient-primary">
+                Frontend, backend, databases, AI systems, agentic workflows &amp; deployment.
+              </h2>
+            </div>
+            <SixCapabilitiesGrid onNavigate={onNavigate} />
+          </div>
+
           {/* 3 Core Capability Pillars */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
             {CAPABILITIES.map((cap) => (
               <article
                 key={cap.index}

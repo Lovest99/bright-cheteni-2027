@@ -1,20 +1,60 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useRouter } from './hooks/useRouter';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { PublicCVModal } from './components/PublicCVModal';
-import { CommandSearchModal } from './components/CommandSearchModal';
 import { ScrollPerspectiveBackdrop } from './components/ScrollPerspectiveBackdrop';
 import { HomePage } from './pages/HomePage';
-import { WorkPage } from './pages/WorkPage';
-import { CaseStudyPage } from './pages/CaseStudyPage';
-import { LabAnalyticoPage } from './pages/LabAnalyticoPage';
-import { CapabilitiesPage } from './pages/CapabilitiesPage';
-import { EngineeringPage } from './pages/EngineeringPage';
-import { AboutPage } from './pages/AboutPage';
-import { NotesPage } from './pages/NotesPage';
-import { ContactPage } from './pages/ContactPage';
+
+const WorkPage = lazy(() =>
+  import('./pages/WorkPage').then((m) => ({ default: m.WorkPage }))
+);
+const CaseStudyPage = lazy(() =>
+  import('./pages/CaseStudyPage').then((m) => ({ default: m.CaseStudyPage }))
+);
+const LabAnalyticoPage = lazy(() =>
+  import('./pages/LabAnalyticoPage').then((m) => ({
+    default: m.LabAnalyticoPage,
+  }))
+);
+const CapabilitiesPage = lazy(() =>
+  import('./pages/CapabilitiesPage').then((m) => ({
+    default: m.CapabilitiesPage,
+  }))
+);
+const EngineeringPage = lazy(() =>
+  import('./pages/EngineeringPage').then((m) => ({ default: m.EngineeringPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const NotesPage = lazy(() =>
+  import('./pages/NotesPage').then((m) => ({ default: m.NotesPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PublicCVModal = lazy(() =>
+  import('./components/PublicCVModal').then((m) => ({
+    default: m.PublicCVModal,
+  }))
+);
+const CommandSearchModal = lazy(() =>
+  import('./components/CommandSearchModal').then((m) => ({
+    default: m.CommandSearchModal,
+  }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      className="max-w-[1200px] mx-auto px-6 py-20 text-xs font-mono text-slate-500 dark:text-slate-400"
+      aria-live="polite"
+    >
+      Loading view...
+    </div>
+  );
+}
 
 export default function App() {
   const { pathname, navigate } = useRouter();
@@ -82,7 +122,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="relative min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#07090D] text-[#090C11] dark:text-slate-100 transition-colors duration-200"
+      className="relative min-h-screen flex flex-col overflow-x-clip bg-[#F8FAFC] dark:bg-[#07090D] text-[#090C11] dark:text-slate-100 transition-colors duration-200"
     >
       <a
         href="#main-content"
@@ -103,7 +143,7 @@ export default function App() {
 
       <main id="main-content" className="relative z-10 flex-1 no-print">
         <div key={pathname} className="animate-page-enter">
-          {renderPage()}
+          <Suspense fallback={<RouteLoadingFallback />}>{renderPage()}</Suspense>
         </div>
       </main>
 
@@ -113,13 +153,21 @@ export default function App() {
         onOpenSearch={() => setSearchOpen(true)}
       />
 
-      <PublicCVModal open={cvOpen} onClose={() => setCvOpen(false)} />
-      <CommandSearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={navigate}
-        onOpenCV={() => setCvOpen(true)}
-      />
+      {cvOpen && (
+        <Suspense fallback={null}>
+          <PublicCVModal open={cvOpen} onClose={() => setCvOpen(false)} />
+        </Suspense>
+      )}
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <CommandSearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={navigate}
+            onOpenCV={() => setCvOpen(true)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

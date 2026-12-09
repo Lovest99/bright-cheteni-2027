@@ -1,18 +1,34 @@
 export type ProjectStage = 'All' | 'Live' | 'Complete' | 'In progress' | 'Preview';
 
+export type ProjectCategory =
+  | 'Personal Product'
+  | 'Client Engagement'
+  | 'Collaborative Work'
+  | 'Experimental Build';
+
+export interface ProjectTechnology {
+  name: string;
+  role: string;
+}
+
 export interface ProjectCaseStudy {
   documented: boolean;
+  priorityFive?: boolean;
   publicEvidenceLabel: string;
   roleSummary: string;
   statusNote: string;
   problem: string;
+  context: string;
   contribution: string;
+  architectureSummary: string;
   outcome: string;
-  technicalChallenge?: string;
+  technicalChallenge: string;
   decisions: string[];
+  technologies: ProjectTechnology[];
   systemSummary: string;
   systemPoints: string[];
   truthAndBoundaries: string;
+  sourceStatus: string;
   nextIteration: string;
   stack: string[];
   demoRoute?: string;
@@ -26,6 +42,7 @@ export interface ProjectEntry {
   monogram: string;
   title: string;
   domain: string;
+  category: ProjectCategory;
   stage: Exclude<ProjectStage, 'All'>;
   year: string;
   tagline: string;
@@ -43,6 +60,27 @@ export interface CapabilityPillar {
   bullets: string[];
   ctaLabel: string;
   ctaRoute: string;
+}
+
+export interface EngineeringDomainCapability {
+  index: string;
+  domain: string;
+  headline: string;
+  summary: string;
+  stack: string[];
+  proofReference: string;
+  route: string;
+}
+
+export interface CollaborativeTrack {
+  index: string;
+  organization: string;
+  role: string;
+  period: string;
+  scope: string;
+  confidentialityNote: string;
+  architectureOwnership: string[];
+  stack: string[];
 }
 
 export interface TechItem {
@@ -97,21 +135,22 @@ export const PROFILE = {
   monogram: 'BC.',
   name: 'Bright Cheteni',
   shortRole: 'Full-Stack Software Engineer',
-  fullTitle: 'Full-Stack Software Engineer (AI & Automation)',
-  availability: 'Open to Software Engineering roles',
+  fullTitle: 'Full-Stack Software Engineer | Applied AI & Automation',
+  availability: 'Open to Remote Software Engineering Roles · Interviewing for 2026–2027',
   location: 'Zimbabwe · Available for remote opportunities',
-  heroHeadline: 'Full-stack software & AI systems',
-  heroHeadlineAccent: 'that solve real problems.',
+  timezone: 'UTC+2 (CAT) · Full UK/EU overlap & US East morning overlap',
+  heroHeadline: 'Full-Stack Software Engineer',
+  heroHeadlineAccent: 'Applied AI & Automation.',
   heroLead:
-    'Lead Software Engineer building production TypeScript/React applications, relational backends, and bounded AI workflows—with 10 live systems shipped across SaaS, marketplaces, and client portals.',
+    'Lead Software Engineer at Sichel Technologies and founder at Webspect AI & Dev. I build typed TypeScript/React applications, PHP/Laravel and PostgreSQL backends, and deterministic AI workflows—with 10 live systems deployed.',
   email: 'bright@webspectit.com',
   hiringMailto:
-    'mailto:bright@webspectit.com?subject=Software%20Engineering%20role%20for%20Bright',
+    'mailto:bright@webspectit.com?subject=Software%20Engineering%20Interview%20%E2%80%94%20Bright%20Cheteni',
   founderWhatsappUrl:
     'https://wa.me/263787679376?text=Hi%20Bright%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20product.',
   whatsappNumber: '+263 78 767 9376',
   whatsappUrl:
-    'https://wa.me/263787679376?text=Hi%20Bright%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk.',
+    'https://wa.me/263787679376?text=Hi%20Bright%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect%20about%20a%20Software%20Engineering%20role.',
   linkedinUrl: 'https://www.linkedin.com/in/bright-cheteni-6a2597177/',
   cvPdfUrl: '/Bright_Cheteni_Public_CV.pdf',
   heroPortraitImage:
@@ -129,34 +168,143 @@ export const PROFILE = {
     period: '2020 — 2024',
     dissertationTitle: 'Deep Learning for Pneumonia Detection in Chest X-Rays',
     dissertationDetail:
-      'CNN prototype built in Python and TensorFlow with a Flask demonstration interface.',
+      'Convolutional Neural Network (CNN) classification prototype engineered in Python and TensorFlow, served through a Flask web interface for clinician-in-the-loop review.',
   },
 };
 
 export const HIRING_SNAPSHOT = [
   {
     index: '01',
-    label: 'Engineering Leadership',
+    label: 'Leadership & Ownership',
     value: 'Lead Software Engineer',
-    detail: 'Sichel Technologies · Owns specs, architecture, PR reviews & mentoring',
+    detail: 'Sichel Technologies · Owns specs, architecture, PR reviews & mentoring 2 juniors',
   },
   {
     index: '02',
-    label: 'Production Track Record',
-    value: '10 Live Systems',
-    detail: 'Shipped multi-role SaaS, marketplaces & portals inspectable on Vercel',
+    label: 'Live Deployments',
+    value: '10 Public Systems',
+    detail: 'SaaS, FinOps, marketplaces & portals live on Vercel + mist.co.zw',
   },
   {
     index: '03',
-    label: 'CS & Applied AI',
-    value: 'BSc Computer Science',
-    detail: 'NUST (2020–2024) · TensorFlow CNN medical imaging & agent workflows',
+    label: 'CS & AI Dissertation',
+    value: 'BSc CS · NUST (2020–2024)',
+    detail: 'Deep Learning Pneumonia Detection in Chest X-Rays (TensorFlow + Flask)',
   },
   {
     index: '04',
-    label: 'Technical Depth',
-    value: 'Worker Sandbox + Code',
-    detail: 'Zero-upload Web Worker CSV engine processing up to 20,000 rows locally',
+    label: 'Inspectable Runtime',
+    value: 'Web Worker CSV Engine',
+    detail: 'Parses 20,000 rows off-thread locally with zero server uploads in Product Lab',
+  },
+];
+
+export const ENGINEERING_CAPABILITIES_6: EngineeringDomainCapability[] = [
+  {
+    index: '01',
+    domain: 'Frontend',
+    headline: 'Typed, accessible interfaces built for complex state',
+    summary:
+      'Production React, TypeScript, and Next.js applications engineered for responsiveness, WCAG AA keyboard navigation, low CLS, and off-main-thread Web Worker compute.',
+    stack: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Vite', 'D3.js', 'Web Workers'],
+    proofReference: 'Analytico 2.0, Quotivo & CoverPulse UI systems',
+    route: '/lab/analytico',
+  },
+  {
+    index: '02',
+    domain: 'Backend',
+    headline: 'Service boundaries, auth, RBAC & payment rails',
+    summary:
+      'REST API design, role-based access control, state-machine enforcement, and commercial payment integrations across PHP/Laravel, Python/Flask, and Node/TypeScript.',
+    stack: ['PHP', 'Laravel', 'Python', 'Flask', 'REST APIs', 'RBAC', 'Paynow Rails'],
+    proofReference: 'Sichel Technologies & Chigs commercial backends',
+    route: '/about',
+  },
+  {
+    index: '03',
+    domain: 'Databases',
+    headline: 'Relational integrity, caching & structured search',
+    summary:
+      'Normalized SQL schema modeling, migration hygiene, query indexing, Redis caching layers, and Elasticsearch indexing designed for predictable operational workloads.',
+    stack: ['PostgreSQL', 'MySQL', 'Supabase', 'SQLite', 'Redis', 'Elasticsearch'],
+    proofReference: 'Multi-tenant operational data & search stores',
+    route: '/capabilities#stack',
+  },
+  {
+    index: '04',
+    domain: 'AI Systems',
+    headline: 'Bounded LLM synthesis paired with deterministic math',
+    summary:
+      'Separating statistical computation and business validation from generative AI synthesis so metrics, classifications, and outputs remain verifiable and auditable.',
+    stack: ['OpenAI API', 'Gemini API', 'TensorFlow (CNN)', 'Schema Validation'],
+    proofReference: 'Analytico 2.0 & NUST Chest X-Ray CNN dissertation',
+    route: '/engineering',
+  },
+  {
+    index: '05',
+    domain: 'Agentic Workflows',
+    headline: 'Deterministic gates & human-in-the-loop orchestration',
+    summary:
+      'Coordinating multi-step automation via n8n workflows and specialized task agents with pre-dispatch eligibility checks and explicit human approval checkpoints.',
+    stack: ['n8n Automation', 'Multi-Agent Tasks', 'Approval State Machines', 'Pre-Filters'],
+    proofReference: 'CoverPulse shift eligibility & Quotivo revision locking',
+    route: '/work/coverpulse',
+  },
+  {
+    index: '06',
+    domain: 'Deployment',
+    headline: 'Release discipline, code review & reliability engineering',
+    summary:
+      'Shipping edge/SPA builds on Vercel, containerizing services with Docker, maintaining Linux environments, enforcing CI/CD checks, and mentoring via PR reviews.',
+    stack: ['Vercel', 'Docker', 'Linux', 'Git PR Reviews', 'CI/CD', 'Automated Testing'],
+    proofReference: '10 live public deployments + team release workflows',
+    route: '/work',
+  },
+];
+
+export const COLLABORATIVE_TRACKS: CollaborativeTrack[] = [
+  {
+    index: '01',
+    organization: 'Sichel Technologies',
+    role: 'Lead Software Engineer',
+    period: 'Jul 2024 — Present',
+    scope: 'Cross-functional internal business software delivery & team leadership (NDA protected)',
+    confidentialityNote:
+      'Source repositories and business domain metrics remain private under employer confidentiality.',
+    architectureOwnership: [
+      'Own technical specification reviews, SQL relational schema planning, and full-stack implementation across TypeScript/React and PHP/Laravel services.',
+      'Conduct structured pull-request code reviews focused on authorization boundaries, edge-case error handling, and query performance.',
+      'Mentor two junior developers on branching discipline, automated testing practices, and maintainable component boundaries.',
+    ],
+    stack: ['TypeScript', 'React', 'PHP', 'Laravel', 'MySQL', 'Redis', 'Git CI/CD'],
+  },
+  {
+    index: '02',
+    organization: 'Chigs Technologies',
+    role: 'Web Development Intern (Team Engineering)',
+    period: 'Aug 2022 — Dec 2023',
+    scope: 'Collaborative commercial web features and Zimbabwe payment rail integration',
+    confidentialityNote:
+      'Client account repositories remain proprietary to Chigs Technologies.',
+    architectureOwnership: [
+      'Collaborated with senior engineers to build, debug, and ship production web application modules across active client accounts.',
+      'Integrated Paynow electronic payment verification workflows and improved mobile-to-desktop layout responsiveness.',
+    ],
+    stack: ['JavaScript', 'PHP', 'Paynow APIs', 'HTML/CSS', 'SQL'],
+  },
+  {
+    index: '03',
+    organization: 'National University of Science and Technology (NUST)',
+    role: 'BSc Computer Science Honours Researcher',
+    period: '2020 — 2024',
+    scope: 'Academic Research Prototype: Deep Learning for Pneumonia Detection in Chest X-Rays',
+    confidentialityNote:
+      'Academic dissertation artifact documented on Public CV and Engineering page.',
+    architectureOwnership: [
+      'Trained and evaluated a Convolutional Neural Network (CNN) classifier using Python and TensorFlow on radiographic chest X-ray datasets.',
+      'Wrapped inference inside a Flask demonstration interface displaying confidence scores alongside visual review context rather than black-box verdicts.',
+    ],
+    stack: ['Python', 'TensorFlow', 'CNN Classification', 'Flask'],
   },
 ];
 
@@ -168,41 +316,56 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'A↗',
     title: 'Analytico 2.0',
     domain: 'Decision Intelligence & BI',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'AI-native business intelligence & inspectable local data engine.',
     summary:
-      'Executive BI workspace deploying 20 specialized analytics agents for forecasting and insight generation, paired with a zero-upload Web Worker CSV lab.',
+      'Executive BI platform deploying 20 specialized analytics agents for forecasting and insight synthesis, paired with an inspectable zero-upload browser Web Worker CSV lab.',
     caseStudy: {
       documented: true,
-      publicEvidenceLabel: 'Live platform (analytico-20.vercel.app) + Local Lab',
+      priorityFive: true,
+      publicEvidenceLabel: 'Live platform (analytico-20.vercel.app) + Browser Worker Lab',
       roleSummary:
-        'Full-stack architecture, data engineering boundaries, and frontend implementation.',
+        'Sole product architect: data boundary design, Web Worker engine, and full-stack UI.',
       statusNote: 'Live on Vercel + interactive Web Worker CSV sandbox in Product Lab',
       problem:
-        'Business teams either wrestle with slow, opaque BI setup or feed sensitive spreadsheets into black-box AI tools that hallucinate metrics without showing the underlying rows.',
+        'Business operators either wrestle with slow, opaque BI tooling or paste sensitive spreadsheets into generic chat wrappers that hallucinate KPI deltas without showing verifiable source rows.',
+      context:
+        'Built for decision-makers and analysts who need instant movement/outlier inspection across revenue and cohort CSVs without exposing raw financial records to unverified third-party prompts.',
       contribution:
-        'Architected both the multi-agent executive BI platform (analytico-20.vercel.app) and the deterministic browser-side CSV engine inside this portfolio Lab.',
+        'Architected both the executive BI product experience (analytico-20.vercel.app) and the deterministic client-side Web Worker engine embedded inside this portfolio Lab—isolating statistical math cleanly from agent synthesis.',
+      architectureSummary:
+        'Split execution pipeline: private local CSV parsing, numeric inference, and ±2σ statistical detection run inside a dedicated browser Web Worker (5 MB / 20,000-row cap) with SVG chart downsampling above 200 marks, decoupled from server-side executive BI agent synthesis.',
       outcome:
-        'Parses up to 5 MB / 20,000 CSV rows off the main thread in under a second with zero server uploads, while capping chart marks at 200 sampled points to keep scrolling at 60fps.',
+        'Parses up to 5 MB / 20,000 CSV rows off React’s main thread locally with zero server uploads, while bounding SVG chart marks at 200 sampled points and exposing raw rows directly beside computed rules.',
       technicalChallenge:
-        'Large CSV uploads normally freeze React’s main thread or force users to upload private financial data to an API before seeing a single chart. To prevent UI lockups and AI metric hallucinations, I isolated CSV tokenization, quoted-comma handling, numeric inference, and ±2σ outlier computation inside a dedicated Web Worker, exposing the deterministic math directly beside raw inspectable rows while downsampling chart SVGs above 200 points.',
+        'Client-side CSV parsing and DOM SVG rendering above a few thousand rows lock React’s main thread during typing or scrolling, while delegating raw arithmetic to LLMs produces subtle rounding errors. I moved tokenization, quoted-comma RFC handling, numeric inference, and ±2σ mean/deviation checks into an isolated Web Worker thread and bounded chart geometry cleanly.',
       decisions: [
-        'Separate deterministic statistical math (deltas, medians, ±2σ outliers) from LLM interpretation.',
-        'Run heavy CSV parsing and numeric inference off the main UI thread inside an isolated Web Worker.',
-        'Keep raw rows inspectable right next to every computed trend or agent output.',
+        'Separate deterministic statistical math (first-to-last deltas, means, ±2σ outliers) from LLM interpretation.',
+        'Isolate heavy CSV parsing and numeric inference off the main UI thread inside a typed Web Worker.',
+        'Keep every underlying source row searchable and inspectable right alongside computed findings.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Strict worker message contracts, CSV parser typing, and state models' },
+        { name: 'React & Vite', role: 'Responsive analytics workbench and zero-latency preset switching' },
+        { name: 'Web Workers', role: 'Non-blocking background parsing capped at 5 MB and 20,000 rows' },
+        { name: 'SVG / D3 Scales', role: 'Deterministic 200-point sampled trend chart with outlier markers' },
+        { name: 'Applied AI Agents', role: 'Role-specialized narrative synthesis separated from numeric truth' },
       ],
       systemSummary:
         'Pairs executive dashboard generation and forecasting workflows on Analytico 2.0 with a strictly bounded browser-local Web Worker sandbox in the Product Lab.',
       systemPoints: [
         'Multi-agent AI analytics workflows and executive KPI forecasting',
-        'Off-main-thread Web Worker CSV parser with 5 MB / 20,000-row guardrails',
+        'Off-main-thread Web Worker CSV parser with explicit 5 MB / 20,000-row rejection guardrails',
         'Visible trend formulas, ±2σ anomaly detection, and inline row verification',
       ],
       truthAndBoundaries:
-        'Live landing and platform preview available at analytico-20.vercel.app; the embedded Product Lab executes 100% locally in the browser with no external API call or upload endpoint.',
+        'Live deployment inspectable at analytico-20.vercel.app; the embedded Product Lab executes 100% locally in your browser with zero upload endpoint or external AI API call.',
+      sourceStatus:
+        'Working Web Worker engine & interactive UI run directly in this portfolio under /lab/analytico; full commercial repository stays private.',
       nextIteration:
-        'Expand connector schemas for automated PostgreSQL and warehouse sync with row-level permission scoping.',
+        'Add read-only PostgreSQL connector schemas with row-level permission scoping.',
       stack: ['TypeScript', 'React', 'Web Workers', 'Applied AI', 'Tailwind CSS'],
       demoRoute: '/lab/analytico',
       liveUrl: 'https://analytico-20.vercel.app/',
@@ -215,28 +378,40 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'CP',
     title: 'CoverPulse',
     domain: 'Healthcare Workforce SaaS',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Deterministic shift eligibility and automated care coverage.',
     summary:
-      'Workforce shift intelligence for aged-care, senior-living, disability-support, and home-care teams—automating eligible shift cover across AU, US, UK, and CA.',
+      'Workforce shift coverage platform for aged-care, senior-living, disability-support, and home-care coordinators—gating automated shift outreach behind strict qualification rules across AU, US, UK, and CA.',
     caseStudy: {
       documented: true,
+      priorityFive: true,
       publicEvidenceLabel: 'Live deployment (coverpulse-blush.vercel.app)',
-      roleSummary: 'Product architecture, eligibility rule modeling, and frontend engineering.',
-      statusNote: 'Live production preview on Vercel',
+      roleSummary: 'Product architecture, deterministic eligibility rule modeling, and full frontend build.',
+      statusNote: 'Live product deployment on Vercel',
       problem:
-        'When care staff call out unexpectedly, coordinators waste critical hours manually messaging unqualified rosters across spreadsheets, risking compliance gaps and disrupted care.',
+        'When care staff call out at short notice, roster coordinators lose hours manually texting unqualified staff pools from spreadsheets, creating shift-fill delays and regulatory compliance risks.',
+      context:
+        'Designed around regulated care delivery across Australia, the United States, the United Kingdom, and Canada where credential expiry, fatigue limits, and role scope vary per facility.',
       contribution:
-        'Designed and built the deterministic shift-matching product workflow, automated offer orchestration screens, and multi-region coverage analytics.',
+        'Designed and implemented the deterministic eligibility pre-filter model, automated multi-channel offer orchestration UI, and operational coverage-gap visibility.',
+      architectureSummary:
+        'Two-stage shift orchestration architecture: open-shift requests pass through a deterministic qualification & conflict gate (credentials, availability, jurisdiction rules) before entering automated multi-channel offer dispatch and coordinator escalation queues.',
       outcome:
-        'Replaces ad-hoc roster spreadsheets with a deterministic qualification gate so every automated shift offer respects care compliance rules across AU, US, UK, and CA.',
+        'Replaces ad-hoc broadcast texting with an inspectable qualification gate so automated shift offers only reach compliant, available care workers across AU, US, UK, and CA contexts.',
       technicalChallenge:
-        'Broadcasting urgent open shifts to an entire care roster causes alert fatigue and regulatory violations if unqualified or double-booked workers accept first. I modeled qualification and availability checks as a deterministic pre-filter step prior to offer dispatch so coordinators audit eligibility state rather than guessing.',
+        'Sending open-shift blasts to an entire workforce causes alert fatigue and compliance breaches if an uncertified or double-booked worker accepts first. I modeled eligibility verification as a strict pre-dispatch gate decoupled from outreach mechanics so coordinators inspect exact exclusion reasons before offers trigger.',
       decisions: [
-        'Enforce deterministic eligibility rules before triggering automated multi-channel shift offers.',
-        'Model coverage gaps clearly so coordinators see open shifts, pending offers, and confirmed cover in one pass.',
-        'Tailor compliance and scheduling semantics across aged-care, senior-living, disability, and home-care.',
+        'Enforce deterministic credential and availability rules before triggering automated shift offers.',
+        'Consolidate open shifts, pending worker responses, and confirmed cover into one operational view.',
+        'Scope compliance semantics cleanly across aged-care, senior-living, disability, and home-care verticals.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Typed shift states, credential rule predicates, and multi-region enum constraints' },
+        { name: 'React & Next.js', role: 'Coordinator operations interface, fast route transitions, and responsive layouts' },
+        { name: 'Workflow Engine', role: 'Deterministic pre-filter gating prior to multi-channel offer dispatch' },
+        { name: 'Tailwind CSS', role: 'High-clarity operational status hierarchy without visual clutter' },
       ],
       systemSummary:
         'Structured around deterministic staff eligibility rules, automated outreach workflows, and real-time roster coverage visibility.',
@@ -246,9 +421,11 @@ export const PROJECTS: ProjectEntry[] = [
         'Roster fill-rate and coverage gap operational analytics',
       ],
       truthAndBoundaries:
-        'Deployed live on Vercel as a product platform preview; customer roster telemetry and third-party SMS gateway keys are scoped out of public preview.',
+        'Deployed live on Vercel as a functional product platform; live facility EHR integrations and external SMS carrier billing keys remain outside public preview scope.',
+      sourceStatus:
+        'Live interactive deployment inspectable via coverpulse-blush.vercel.app; application source repository is private.',
       nextIteration:
-        'Connect live payroll award interpretation and webhook-driven SMS/WhatsApp escalation.',
+        'Integrate live payroll award interpretation and two-way SMS/WhatsApp escalation webhooks.',
       stack: ['TypeScript', 'React', 'Next.js', 'Workforce Rules', 'Tailwind CSS'],
       liveUrl: 'https://coverpulse-blush.vercel.app/',
     },
@@ -260,38 +437,52 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'Q↗',
     title: 'Quotivo',
     domain: 'Commercial FinOps SaaS',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Commercial quoting, smart invoicing & revision-locked approvals.',
     summary:
-      'End-to-end commercial billing workflow generating AI-assisted quotations and smart invoices with revision-locked approvals, auto-emailed sign-offs, and WhatsApp/portal sharing.',
+      'End-to-end commercial billing platform generating AI-assisted quotations and smart invoices with immutable revision locking on approval, automated sign-off alerts, and WhatsApp/portal sharing.',
     caseStudy: {
       documented: true,
+      priorityFive: true,
       publicEvidenceLabel: 'Live deployment (quotivoking.vercel.app)',
-      roleSummary: 'End-to-end product design, approval state modeling, and full-stack engineering.',
-      statusNote: 'Live production preview on Vercel',
+      roleSummary: 'End-to-end product architecture, state-machine modeling, and full-stack frontend engineering.',
+      statusNote: 'Live product deployment on Vercel',
       problem:
-        'Service teams lose revenue and scope alignment when quotes live in static PDFs—clients debate outdated versions, approvals happen over scattered chats, and invoicing lags behind sign-off.',
+        'Agencies and B2B service teams lose margin and trust when commercial quotes exist as editable PDFs—clients approve outdated versions over WhatsApp while subsequent invoices drift from signed scope.',
+      context:
+        'Engineered for fast-moving commercial teams quoting custom services across email, LinkedIn, and WhatsApp where auditability and zero-friction client sign-off directly govern cash flow.',
       contribution:
-        'Built the quoting-to-invoice state machine supporting AI-assisted line-item drafting, immutable revision locking on approval, and multi-channel client sharing.',
+        'Designed the commercial state machine separating mutable quote drafts from immutable approved revisions, AI-assisted line-item drafting, and one-click invoice conversion.',
+      architectureSummary:
+        'State-locked commercial pipeline: AI-assisted draft authoring feeds structured line items; sending creates a versioned client portal payload; client approval freezes an immutable revision snapshot that generates matching smart invoice records and dispatch notifications.',
       outcome:
-        'Eliminates post-approval scope drift by freezing signed quote revisions and generating matching invoices and client share links from a single state record.',
+        'Eliminates post-approval scope drift by freezing signed quote revisions and generating matching invoices and multi-channel client links from one authoritative state record.',
       technicalChallenge:
-        'Standard document builders let sellers edit line items after sending a PDF, causing billing disputes when client approval references an earlier revision. I separated editable draft states from immutable signed revisions so approved invoices inherit exact snapshot totals.',
+        'Typical quoting tools mutate a single document record in place, allowing sellers to edit line items after sending a link and causing disputes over what clients actually signed. Separating draft buffers from immutable signed revision snapshots guarantees every invoice reconciles line-for-line against approved terms.',
       decisions: [
-        'Lock quote revisions immutably once approved so invoiced scope matches signed terms.',
-        'Pair automated email notifications on sign-off with instant shareable WhatsApp, LinkedIn, and portal links.',
-        'Convert approved commercial quotations directly into smart invoices without re-entering line items.',
+        'Lock quote revisions immutably upon client sign-off so invoiced totals always match signed scope.',
+        'Combine auto-emailed approval confirmations with instant WhatsApp, LinkedIn, and client portal share links.',
+        'Convert approved commercial quotations directly into smart invoices without manual re-entry.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Strict union state transitions (Draft → Sent → Locked/Approved → Invoiced)' },
+        { name: 'React & Next.js', role: 'Interactive line-item editor, client portal views, and routing' },
+        { name: 'AI Drafting Assist', role: 'Optional scope-to-line-item structuring with manual price validation' },
+        { name: 'Tailwind CSS', role: 'Print-grade document layout across mobile and desktop screens' },
       ],
       systemSummary:
         'Connects structured commercial line items, revision state locking, client approval portals, and multi-channel distribution.',
       systemPoints: [
         'AI-assisted commercial quotation & smart invoice builder',
-        'Revision-locked approval integrity and audit trail',
+        'Revision-locked approval integrity and version audit trail',
         'One-click WhatsApp, LinkedIn, email sign-off, and client portal links',
       ],
       truthAndBoundaries:
-        'Live interactive web application on Vercel; outbound client email triggers and live payment collection depend on tenant environment credentials.',
+        'Live interactive web application on Vercel; production outbound SMTP triggers and live merchant settlement require tenant credentials.',
+      sourceStatus:
+        'Live platform inspectable via quotivoking.vercel.app; codebase walkthrough available during technical interviews.',
       nextIteration:
         'Add multi-currency tax rules and automated Paynow / Stripe settlement reconciliation.',
       stack: ['TypeScript', 'React', 'Next.js', 'State Machines', 'Tailwind CSS'],
@@ -305,28 +496,40 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'OF',
     title: 'Outstanding',
     domain: 'Advisory Document Ops',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Client document collection without messy email threads.',
     summary:
-      'Client document collection workspace and zero-friction public upload portal engineered for advisory and accounting firms to track compliance requests cleanly.',
+      'Dual-surface client document operations workspace pairing an internal firm checklist tracker with a zero-login public client upload portal built for accounting and compliance teams.',
     caseStudy: {
       documented: true,
+      priorityFive: true,
       publicEvidenceLabel: 'Live deployment (outstanding-firms.vercel.app)',
-      roleSummary: 'Workflow architecture, dual-portal UX, and frontend engineering.',
-      statusNote: 'Live production preview on Vercel',
+      roleSummary: 'Workflow architecture, dual-portal UX boundary, and frontend engineering.',
+      statusNote: 'Live product deployment on Vercel',
       problem:
-        'Accounting and advisory firms spend hours chasing missing tax returns, IDs, and financial statements across buried email threads while clients forget which files remain outstanding.',
+        'Accounting, tax, and advisory firms waste billable hours chasing missing IDs, bank statements, and compliance filings across scattered email chains while clients lose track of outstanding files.',
+      context:
+        'Tailored for client-facing advisory teams whose non-technical clients routinely abandon traditional client portals when forced through multi-step account registration just to upload two PDFs.',
       contribution:
-        'Architected a dual-surface workflow separating the internal firm tracking workspace from a clean, friction-free public upload portal for clients.',
+        'Architected a dual-surface permission and UX split—internal exception-first tracking for firm staff paired with a scoped, zero-login upload checklist for clients.',
+      architectureSummary:
+        'Isolated dual-surface architecture: internal firm dashboard manages typed request checklists and status transitions (Pending → Uploaded → Verified) while scoped public upload tokens expose strictly the requested checklist slots without leaking tenant files.',
       outcome:
-        'Replaces ambiguous email follow-ups with structured item-by-item document checklists so advisors track missing files at a glance while clients upload without portal passwords.',
+        'Replaces ambiguous email follow-ups with structured item-by-item document checklists so advisors inspect missing compliance artifacts immediately while clients upload without portal passwords.',
       technicalChallenge:
-        'Requiring clients to create and remember portal passwords tanks submission completion rates, while open unverified links create security exposure. Separating internal advisor queues from checklist-scoped upload surfaces keeps submission friction near zero without exposing internal workspaces.',
+        'Forcing external clients to create portal passwords slashes document completion rates, yet open upload links risk cross-client data leaks. Scoping the public surface strictly to checklist-item upload slots while isolating internal advisor queues preserves both security boundaries and low submission friction.',
       decisions: [
-        'Remove client login friction on the public upload portal while preserving clear per-document status checklists.',
-        'Give firm advisors an exception-first dashboard showing outstanding vs. submitted items immediately.',
-        'Structure file requests as typed checklist items rather than free-form email attachments.',
+        'Remove client login friction on the scoped upload portal while keeping item-level status explicit.',
+        'Give advisors an exception-first queue highlighting missing vs. submitted documents immediately.',
+        'Model every compliance request as a typed checklist item rather than unstructured email attachments.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Typed request checklists, file-slot status enums, and validation guards' },
+        { name: 'React & Vite', role: 'Fast dual-view dashboard and lightweight public client upload portal' },
+        { name: 'Portal Boundary UX', role: 'Zero-friction public submission separated from internal firm state' },
+        { name: 'Tailwind CSS', role: 'Clean tabular checklists optimized for mobile upload completion' },
       ],
       systemSummary:
         'Combines an internal firm request-tracking workspace with a dedicated public client upload experience.',
@@ -336,25 +539,88 @@ export const PROJECTS: ProjectEntry[] = [
         'Clear operational separation between firm staff and client upload views',
       ],
       truthAndBoundaries:
-        'Live deployment accessible on Vercel; production firm tenants connect isolated encrypted object storage.',
+        'Live deployment inspectable on Vercel; live enterprise firm tenants attach isolated encrypted object storage buckets.',
+      sourceStatus:
+        'Live deployment accessible at outstanding-firms.vercel.app; source walkthrough available on request.',
       nextIteration:
-        'Automate scheduled reminder cadences and virus/file-type validation pipelines on upload.',
+        'Automate scheduled email/WhatsApp reminder cadences and MIME/virus upload scanning.',
       stack: ['TypeScript', 'React', 'Vite', 'Portal UX', 'Tailwind CSS'],
       liveUrl: 'https://outstanding-firms.vercel.app',
     },
   },
   {
+    id: 'mist-corporate',
+    slug: 'mist',
+    index: '05',
+    monogram: 'M/',
+    title: 'Mist Corporate Services',
+    domain: 'Client Web Platform',
+    category: 'Client Engagement',
+    stage: 'Live',
+    year: '2026',
+    tagline: 'Clarity is a business tool.',
+    summary:
+      'Production corporate website engineered for a registered accounting, licensing, and corporate compliance consultancy at mist.co.zw—turning broad statutory services into scannable client enquiry journeys.',
+    image: '/mist-scroll-poster.jpg',
+    imageAlt: 'Mist Corporate Services live website screenshot displayed in a Mac mockup',
+    caseStudy: {
+      documented: true,
+      priorityFive: true,
+      publicEvidenceLabel: 'Live client website (mist.co.zw) + Mac screenshot',
+      roleSummary: 'Client delivery via Webspect AI & Dev: information architecture, responsive UX & web build.',
+      statusNote: 'Live client production website at mist.co.zw',
+      problem:
+        'Corporate founders seeking company registration, tax clearance, or regulatory licensing struggled to compare service scopes and find the right enquiry path across dense advisory copy.',
+      context:
+        'Real commercial client engagement for Mist Corporate Services in Zimbabwe, serving SMEs and diaspora founders browsing primarily over mobile connections.',
+      contribution:
+        'Led stakeholder scoping, restructured services around explicit founder questions, designed comparison clarity, and shipped the responsive production site to mist.co.zw.',
+      architectureSummary:
+        'Intent-routed information architecture: visitor questions map to three clear compliance verticals (Company Registration, Tax & Accounting, Regulatory Licensing), funneling into structured package scopes and direct mobile/desktop consultation touchpoints.',
+      outcome:
+        'Live in commercial production at mist.co.zw—turning complex corporate compliance packages into clear, mobile-accessible client enquiry journeys.',
+      technicalChallenge:
+        'Corporate advisory clients typically arrive with a specific urgent problem ("register a PBC", "get ZIMRA tax clearance") rather than knowing internal accounting taxonomy. Re-indexing the site around plain-language founder questions rather than firm org charts made every service scannable within seconds on 375px viewports.',
+      decisions: [
+        'Organize services and packages around concrete founder questions rather than internal jargon.',
+        'Keep direct enquiry paths persistent and unobstructed on both mobile and desktop screens.',
+        'Use restrained institutional typography and structured tables suited for compliance buyers.',
+      ],
+      technologies: [
+        { name: 'Information Architecture', role: 'Question-indexed navigation and clear package comparison matrices' },
+        { name: 'Responsive Frontend', role: 'Fast-loading mobile-first layouts calibrated for real corporate visitors' },
+        { name: 'Production SEO', role: 'Semantic headings, descriptive metadata, and clean route structure' },
+      ],
+      systemSummary:
+        'Responsive production corporate website with structured service, package, and direct consultation journeys.',
+      systemPoints: [
+        'Question-driven service and package exploration architecture',
+        'Responsive navigation across mobile and desktop viewports',
+        'Direct enquiry routing for company registration, tax, and licensing',
+      ],
+      truthAndBoundaries:
+        'Live client site running in production at mist.co.zw. Internal client lead counts and CRM telemetry remain private to Mist Corporate Services.',
+      sourceStatus:
+        'Live public client production site at mist.co.zw; client repository remains private.',
+      nextIteration:
+        'Publish measurable client conversion metrics subject to stakeholder approval.',
+      stack: ['Web Development', 'Responsive Design', 'Information Architecture', 'SEO'],
+      liveUrl: 'https://mist.co.zw',
+    },
+  },
+  {
     id: 'lolwapa',
     slug: 'lolwapa-homes',
-    index: '05',
+    index: '06',
     monogram: 'LW',
     title: 'Lolwapa',
     domain: 'PropTech Operations',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Unified property operations, tenant portals & vendor dispatch.',
     summary:
-      'Multi-role property management platform connecting operations dashboards, tenant rent and maintenance portals, and vendor work-order dispatch powered by DiscHub.',
+      'Multi-role property management platform connecting landlord operations dashboards, tenant rent/maintenance portals, and artisan work-order dispatch via DiscHub workflows.',
     caseStudy: {
       documented: true,
       publicEvidenceLabel: 'Live deployment (lolwapa-homes.vercel.app)',
@@ -362,14 +628,25 @@ export const PROJECTS: ProjectEntry[] = [
       statusNote: 'Live production preview on Vercel',
       problem:
         'Property managers coordinate leases, rent tracking, tenant repair tickets, and external artisans across disconnected spreadsheets and chat groups, losing accountability on every handoff.',
+      context:
+        'Built for residential and multi-unit property managers coordinating three distinct user roles (operators, tenants, external maintenance vendors) under varying technical literacy.',
       contribution:
-        'Designed and implemented a three-surface operational system aligning property managers, tenants, and maintenance vendors under shared state.',
+        'Designed and implemented the three-surface role architecture aligning manager oversight, tenant self-service, and DiscHub vendor work-order dispatch under shared state.',
+      architectureSummary:
+        'Three-surface RBAC UI model sharing one normalized ticket/lease lifecycle: Tenant intake creates structured maintenance states; Operator review approves scope; Vendor dispatch tracks artisan SLA completion.',
       outcome:
-        'Consolidates rent visibility, tenant maintenance intake, and DiscHub vendor work-order tracking into role-specific interfaces instead of scattered WhatsApp threads.',
+        'Consolidates rent visibility, tenant maintenance intake, and vendor work-order dispatch into role-scoped interfaces instead of scattered WhatsApp threads.',
+      technicalChallenge:
+        'Combining landlord financials, tenant tickets, and contractor jobs in one monolithic screen risks exposing sensitive rent ledgers or overwhelming users. Isolating role-scoped routes with explicit ticket state transitions keeps each participant focused strictly on actionable next steps.',
       decisions: [
         'Isolate role-appropriate views across manager operations, tenant self-service, and vendor dispatch.',
         'Track maintenance tickets from tenant submission through vendor assignment and completion.',
         'Keep rent ledger clarity and lease visibility front and center for operators.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Strict multi-role permission states and maintenance ticket lifecycles' },
+        { name: 'React', role: 'Dedicated manager, tenant, and vendor surfaces sharing UI primitives' },
+        { name: 'Tailwind CSS', role: 'Scannable operational tables and mobile-ready tenant reporting forms' },
       ],
       systemSummary:
         'Multi-portal PropTech web application unifying property oversight, tenant requests, and vendor execution.',
@@ -379,9 +656,11 @@ export const PROJECTS: ProjectEntry[] = [
         'Vendor dispatch workspace integrated via DiscHub workflows',
       ],
       truthAndBoundaries:
-        'Deployed live on Vercel; live multi-tenant database records depend on connected organization workspace credentials.',
+        'Deployed live on Vercel; live multi-tenant lease records depend on connected organization workspace credentials.',
+      sourceStatus:
+        'Live deployment inspectable at lolwapa-homes.vercel.app; repository private.',
       nextIteration:
-        'Add automated lease-renewal reminders and artisan SLA completion scoring.',
+        'Add automated lease-renewal alerts and artisan SLA completion scoring.',
       stack: ['TypeScript', 'React', 'Multi-Role Portals', 'Tailwind CSS'],
       liveUrl: 'https://lolwapa-homes.vercel.app',
     },
@@ -389,15 +668,16 @@ export const PROJECTS: ProjectEntry[] = [
   {
     id: 'remindwell',
     slug: 'remindwell',
-    index: '06',
+    index: '07',
     monogram: 'RW',
     title: 'Remindwell',
     domain: 'HealthTech Scheduling',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Clinical scheduling & reliable patient confirmation.',
     summary:
-      'Clinical operations platform unifying online patient booking, daily schedule coordination, and automated appointment confirmation to cut costly clinic no-shows.',
+      'Clinical operations platform unifying online patient booking, daily schedule coordination, and automated appointment confirmation states to reduce costly clinic no-shows.',
     caseStudy: {
       documented: true,
       publicEvidenceLabel: 'Live deployment (remindwell-app.vercel.app)',
@@ -405,14 +685,25 @@ export const PROJECTS: ProjectEntry[] = [
       statusNote: 'Live production preview on Vercel',
       problem:
         'Outpatient clinics lose practitioner hours daily to missed appointments and manual phone confirmation calls across rigid scheduling calendars.',
+      context:
+        'Built for small-to-mid-sized outpatient clinics managing busy front-desk intake alongside mobile patient self-booking.',
       contribution:
-        'Engineered a focused scheduling and patient-confirmation interface balancing front-desk daily operations with frictionless online booking.',
+        'Engineered the front-desk daily confirmation queue and low-friction mobile online booking workflow.',
+      architectureSummary:
+        'Dual-flow scheduling engine: patient self-booking captures slot availability; front-desk confirmation queue prioritizes unconfirmed upcoming slots and tracks explicit confirmed/rescheduled transitions.',
       outcome:
-        'Surfaces unconfirmed patient bookings directly in the daily clinic queue and replaces manual confirmation dialing with structured digital confirmation.',
+        'Surfaces unconfirmed patient bookings directly in the daily clinic queue and replaces manual phone dialing with structured digital confirmation.',
+      technicalChallenge:
+        'Calendar grids bury unconfirmed appointments inside uniform blocks, forcing staff to click slot-by-slot before clinic opens. Extracting confirmation urgency as a first-class queue filter surfaces at-risk bookings before practitioner time is wasted.',
       decisions: [
         'Highlight unconfirmed appointments early in the daily clinic operations queue.',
         'Keep online patient booking minimal and mobile-friendly to prevent form drop-off.',
         'Track explicit confirmation states rather than assuming booked slots will attend.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Typed appointment slots, confirmation state enums, and validation' },
+        { name: 'React', role: 'Front-desk queue interface and mobile patient booking stepper' },
+        { name: 'Tailwind CSS', role: 'Clear visual status hierarchy between confirmed and unconfirmed slots' },
       ],
       systemSummary:
         'Combines practitioner daily schedule management, patient self-booking, and automated reminder confirmation states.',
@@ -422,7 +713,9 @@ export const PROJECTS: ProjectEntry[] = [
         'Automated reminder & confirmation workflow architecture',
       ],
       truthAndBoundaries:
-        'Live web preview on Vercel; patient PHI persistence and clinical SMS dispatch require clinic-scoped deployment configuration.',
+        'Live web preview on Vercel; patient PHI storage and live clinical SMS dispatch require clinic-scoped deployment setup.',
+      sourceStatus:
+        'Live preview running at remindwell-app.vercel.app; private repository.',
       nextIteration:
         'Integrate two-way WhatsApp patient rescheduling and waitlist auto-backfill.',
       stack: ['TypeScript', 'React', 'Scheduling State', 'Tailwind CSS'],
@@ -432,10 +725,11 @@ export const PROJECTS: ProjectEntry[] = [
   {
     id: 'multivate',
     slug: 'multivate-construction',
-    index: '07',
+    index: '08',
     monogram: 'MC',
     title: 'Multivate Construction',
     domain: 'Construction & Cost Tech',
+    category: 'Client Engagement',
     stage: 'Live',
     year: '2026',
     tagline: 'Transparent construction cost ranges in 60 seconds.',
@@ -443,19 +737,30 @@ export const PROJECTS: ProjectEntry[] = [
       'Interactive scope-to-cost estimation tool and digital contractor platform for PRAZ-registered, CIFOZ-affiliated residential, commercial, and civil engineering builds.',
     caseStudy: {
       documented: true,
-      publicEvidenceLabel: 'Live deployment (multivate-construction.vercel.app)',
-      roleSummary: 'Information architecture, interactive cost estimator, and frontend build.',
-      statusNote: 'Live production preview on Vercel',
+      publicEvidenceLabel: 'Live client platform (multivate-construction.vercel.app)',
+      roleSummary: 'Client delivery via Webspect AI & Dev: information architecture, interactive cost calculator & frontend build.',
+      statusNote: 'Live deployment on Vercel',
       problem:
-        'Prospective residential and commercial construction clients hesitate to reach out when contractors offer zero upfront cost visibility or clear regulatory credentials.',
+        'Prospective residential, diaspora, and commercial construction clients hesitate to reach out when contractors offer zero upfront cost visibility or clear regulatory credentials.',
+      context:
+        'Built for a PRAZ-registered and CIFOZ-affiliated Zimbabwe construction contractor serving residential builders and institutional tenders.',
       contribution:
-        'Engineered an interactive 60-second project cost range estimator paired with clear PRAZ/CIFOZ credibility and structured project intake.',
+        'Engineered the interactive 60-second project cost range estimator paired with regulatory credential presentation and structured scope intake.',
+      architectureSummary:
+        'Client-side deterministic estimation model: inputs (build track, floor area/rooms, finish specification tier) compute transparent low/high planning bands dynamically without backend latency before handing structured parameters into client enquiry.',
       outcome:
-        'Gives residential and civil clients transparent planning estimates in under 60 seconds while qualifying incoming project enquiries with scope parameters.',
+        'Gives residential and civil clients transparent planning cost bands in under 60 seconds while qualifying incoming contractor enquiries with concrete scope parameters.',
+      technicalChallenge:
+        'Construction quotes depend on dozens of site variables, yet showing zero numbers loses early client trust. Framing the calculator around transparent parametric range bands plus explicit caveats sets honest expectations without misrepresenting binding Bills of Quantities.',
       decisions: [
         'Lead with an interactive transparent cost-range estimator to qualify leads before consultation.',
         'Elevate PRAZ registration and CIFOZ affiliation early for institutional and diaspora trust.',
         'Separate residential, commercial, renovation, and civil works into scannable service tracks.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Parametric cost-band formula engine and scope input bounds' },
+        { name: 'React', role: 'Real-time interactive cost estimator and responsive showcase sections' },
+        { name: 'Tailwind CSS', role: 'Structured service comparison grids across mobile and desktop' },
       ],
       systemSummary:
         'Responsive contractor web platform featuring an interactive construction cost-range calculator and structured scope capture.',
@@ -465,7 +770,9 @@ export const PROJECTS: ProjectEntry[] = [
         'Regulatory compliance and tender-readiness presentation',
       ],
       truthAndBoundaries:
-        'Live deployment on Vercel; cost estimator produces transparent planning ranges rather than binding bills of quantities.',
+        'Live deployment on Vercel; cost estimator yields transparent planning ranges rather than binding structural bills of quantities.',
+      sourceStatus:
+        'Live client platform inspectable at multivate-construction.vercel.app; private source.',
       nextIteration:
         'Export structured PDF scope summaries directly into contractor tender packets.',
       stack: ['TypeScript', 'React', 'Interactive Calculators', 'Tailwind CSS'],
@@ -475,10 +782,11 @@ export const PROJECTS: ProjectEntry[] = [
   {
     id: 'mariketi',
     slug: 'mariketi-zimmari',
-    index: '08',
+    index: '09',
     monogram: 'MK',
     title: 'MARIKETI (Zimmari)',
     domain: 'AgriTech Marketplace',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Verified African livestock trading from discovery to handover.',
@@ -487,18 +795,29 @@ export const PROJECTS: ProjectEntry[] = [
     caseStudy: {
       documented: true,
       publicEvidenceLabel: 'Live deployment (zimmari.vercel.app)',
-      roleSummary: 'Marketplace workflow modeling and full-stack frontend architecture.',
+      roleSummary: 'Marketplace workflow modeling and responsive full-stack frontend architecture.',
       statusNote: 'Live production preview on Vercel',
       problem:
-        'Cross-border and regional livestock buyers face fragmented informal brokers, unverified herd health claims, and high risk between price agreement and physical handover.',
+        'Cross-border and regional livestock buyers face fragmented informal brokers, unverified herd health claims, and high settlement risk between price agreement and physical handover.',
+      context:
+        'Designed for agricultural buyers and verified livestock farmers across Southern Africa, East Africa, and continental trade corridors on variable mobile bandwidth.',
       contribution:
-        'Designed and built the verified marketplace discovery interface, trust-layer structure, and end-to-end negotiation-to-handover user journey.',
+        'Designed and built the verified marketplace discovery interface, trust-attribute layout, and milestone-based discovery-to-handover user journey.',
+      architectureSummary:
+        'Structured marketplace flow: regional/breed discovery filters surface verification-checked farmer listings, feeding into negotiation state transitions and milestone handover verification.',
       outcome:
         'Replaces informal broker chains with verified farmer listings and milestone-driven discovery-to-handover visibility spanning 54 African markets.',
+      technicalChallenge:
+        'General e-commerce cards hide trust cues critical to high-value agricultural transactions. Elevating herd health context, breed attributes, and verification milestones directly into listing discovery improves buyer evaluation under low-bandwidth mobile scrolling.',
       decisions: [
         'Surface farmer verification status and herd attributes directly in discovery cards.',
         'Structure transactions cleanly across listing discovery, negotiation, and verified handover.',
         'Design responsive, low-friction navigation resilient across regional mobile connections.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Listing attribute schemas, country corridor mappings, and filter state' },
+        { name: 'React', role: 'Fast catalog filtering and guided handover milestone views' },
+        { name: 'Tailwind CSS', role: 'Mobile-resilient card layout tuned for outdoor legibility' },
       ],
       systemSummary:
         'Pan-African digital livestock marketplace spanning Southern Africa, East Africa, and continental agricultural trade.',
@@ -509,6 +828,8 @@ export const PROJECTS: ProjectEntry[] = [
       ],
       truthAndBoundaries:
         'Live platform preview on Vercel; live escrow settlement rails and veterinary certificate APIs are gated for regional rollouts.',
+      sourceStatus:
+        'Live deployment at zimmari.vercel.app; proprietary source repository.',
       nextIteration:
         'Add regional transport logistics quoting and offline-first farmer listing drafts.',
       stack: ['TypeScript', 'React', 'Marketplace Architecture', 'Tailwind CSS'],
@@ -518,10 +839,11 @@ export const PROJECTS: ProjectEntry[] = [
   {
     id: 'petnest',
     slug: 'petnest-zimbabwe',
-    index: '09',
+    index: '10',
     monogram: 'PN',
     title: 'PetNest Zimbabwe',
     domain: 'Consumer Marketplace',
+    category: 'Personal Product',
     stage: 'Live',
     year: '2026',
     tagline: 'Where pets across Zimbabwe find their home.',
@@ -530,18 +852,29 @@ export const PROJECTS: ProjectEntry[] = [
     caseStudy: {
       documented: true,
       publicEvidenceLabel: 'Live deployment (petnest-hazel.vercel.app)',
-      roleSummary: 'Full-stack marketplace design, verification trust UX, and mobile-first build.',
+      roleSummary: 'Marketplace design, verification trust UX, and mobile-first frontend engineering.',
       statusNote: 'Live production preview on Vercel',
       problem:
         'Pet adoption, rehoming, and responsible breeding in Zimbabwe previously relied on unvetted classifieds and noisy social groups with zero shelter verification or structured search.',
+      context:
+        'Built for Zimbabwe pet families, local animal shelters, and ethical breeders navigating mobile web constraints.',
       contribution:
         'Built the multi-intent discovery marketplace unifying adoption, fostering, vetted breeders, animal shelters, and local pet services.',
+      architectureSummary:
+        'Multi-intent catalog routing: five user journeys (adopt, foster, buy, rehome, services) converge onto unified verification badges and resilient image/fallback asset rendering.',
       outcome:
-        'Unifies five disconnected user intents (adopt, foster, buy, rehome, pet services) behind verified shelter profiles on mobile networks across Zimbabwe.',
+        'Unifies five disconnected user intents behind verified shelter and breeder profiles on mobile networks across Zimbabwe.',
+      technicalChallenge:
+        'Supporting five distinct user intents (adopt vs. buy vs. rehome vs. foster vs. services) often fractures navigation into confusing sub-sites. Unifying them under intent-driven filters with shared verification rules keeps discovery clear on 375px screens.',
       decisions: [
         'Support distinct user intents (adopt, foster, buy, rehome, services) without splintering navigation.',
         'Make shelter and breeder verification visible before initiating contact.',
         'Optimize asset loading and fallback resilience for mobile networks across Zimbabwe.',
+      ],
+      technologies: [
+        { name: 'TypeScript', role: 'Intent filtering logic, listing schemas, and provider verification flags' },
+        { name: 'React', role: 'Unified catalog routing and responsive mobile-first flows' },
+        { name: 'Tailwind CSS', role: 'Accessible visual hierarchy across mobile and desktop viewports' },
       ],
       systemSummary:
         'Consumer marketplace architecture featuring intent-based discovery, verified provider profiles, and mobile-first resilience.',
@@ -552,54 +885,12 @@ export const PROJECTS: ProjectEntry[] = [
       ],
       truthAndBoundaries:
         'Live deployment on Vercel; community moderation workflows and live breeder vetting operate asynchronously.',
+      sourceStatus:
+        'Live deployment inspectable at petnest-hazel.vercel.app; private repository.',
       nextIteration:
         'Introduce vet record verification badges and direct foster-application tracking.',
       stack: ['TypeScript', 'React', 'PWA Resilience', 'Tailwind CSS'],
       liveUrl: 'https://petnest-hazel.vercel.app/',
-    },
-  },
-  {
-    id: 'mist-corporate',
-    slug: 'mist',
-    index: '10',
-    monogram: 'M/',
-    title: 'Mist Corporate Services',
-    domain: 'Client Web Platform',
-    stage: 'Live',
-    year: '2026',
-    tagline: 'Clarity is a business tool.',
-    summary:
-      'Production corporate website for a professional compliance and accounting firm at mist.co.zw, turning broad licensing and registration offers into clear enquiry journeys.',
-    image: '/mist-scroll-poster.jpg',
-    imageAlt: 'Mist Corporate Services public website preview at mist.co.zw',
-    caseStudy: {
-      documented: true,
-      publicEvidenceLabel: 'Live public website (mist.co.zw)',
-      roleSummary: 'Web development and information architecture.',
-      statusNote: 'Live production website at mist.co.zw · Delivered via Webspect AI & Dev',
-      problem:
-        'Mist Corporate Services offers company registration, accounting, compliance, licensing, and advisory services. Visitors need to understand offerings quickly and reach the right enquiry path.',
-      contribution: 'Web development and information architecture.',
-      outcome:
-        'Clarified complex corporate compliance and registration packages into direct, mobile-accessible client enquiry funnels running live at mist.co.zw.',
-      decisions: [
-        'Organize services and packages around concrete client questions.',
-        'Keep enquiry paths visible across both mobile and desktop viewports.',
-        'Use a structured, dependable presentation suited for corporate compliance clients.',
-      ],
-      systemSummary:
-        'Responsive production website with structured service, package, and contact journeys.',
-      systemPoints: [
-        'Service and package exploration architecture',
-        'Responsive navigation across mobile and desktop',
-        'Direct enquiry paths for company registration and advisory',
-      ],
-      truthAndBoundaries:
-        'Live in production at mist.co.zw. Internal client conversion analytics remain private to the business.',
-      nextIteration:
-        'Add measured before-and-after results with client permission.',
-      stack: ['Web Development', 'Responsive Design', 'Information Architecture'],
-      liveUrl: 'https://mist.co.zw',
     },
   },
   {
@@ -609,6 +900,7 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'L+',
     title: 'LifeOS',
     domain: 'Productivity Systems',
+    category: 'Experimental Build',
     stage: 'Complete',
     year: '2026',
     tagline: 'Room for the important.',
@@ -616,18 +908,29 @@ export const PROJECTS: ProjectEntry[] = [
       'Component-driven personal operating workspace unifying daily execution, weekly priorities, and review context across a cohesive frontend architecture.',
     caseStudy: {
       documented: true,
-      publicEvidenceLabel: 'Completed frontend; visual walkthrough forthcoming',
-      roleSummary: 'Independent product: interface and frontend engineering.',
-      statusNote: 'Frontend complete · Public captures & persistence walkthrough pending',
+      publicEvidenceLabel: 'Completed frontend architecture; public demo forthcoming',
+      roleSummary: 'Independent build: interface architecture and typed frontend engineering.',
+      statusNote: 'Frontend complete · Database persistence integration separated',
       problem:
-        'Personal planning tools scatter tasks, priorities, and review context across disconnected views. LifeOS brings them into one coherent workflow.',
-      contribution: 'Independent product: interface and frontend engineering.',
+        'Personal planning tools scatter tasks, weekly priorities, and reflection context across disconnected apps.',
+      context:
+        'Experimental personal productivity workspace exploring predictable information architecture across daily execution and weekly review cadences.',
+      contribution:
+        'Built the complete reusable React and TypeScript component system with clean state contracts prepared for SQL persistence.',
+      architectureSummary:
+        'Domain-driven UI store separating daily execution state, weekly priority allocation, and review history into typed React hooks ready for backend adapter swapping.',
       outcome:
-        'Consolidated daily execution, weekly review cycles, and priority tracking into one reusable component architecture prepared for database persistence.',
+        'Consolidated daily execution, weekly review cycles, and priority tracking into one reusable typed component architecture.',
+      technicalChallenge:
+        'Preventing nested calendar, task, and review screens from drifting into inconsistent UI conventions as views multiply. Enforcing shared design tokens and predictable state hooks kept navigation flat and maintainable.',
       decisions: [
         'Use repeatable interface patterns across daily and weekly planning flows.',
         'Keep primary navigation predictable as feature depth scales.',
         'Build a typed component foundation ready for persistent backend sync.',
+      ],
+      technologies: [
+        { name: 'React & TypeScript', role: 'Modular view composition and strict planner state typing' },
+        { name: 'Tailwind CSS', role: 'Consistent spacing, keyboard-navigable lists, and clean density' },
       ],
       systemSummary:
         'Modular React and TypeScript frontend architecture prepared for backend persistence.',
@@ -637,9 +940,10 @@ export const PROJECTS: ProjectEntry[] = [
         'Reusable navigation and state patterns',
       ],
       truthAndBoundaries:
-        'Frontend implementation is complete; cloud persistence and public walkthrough captures are separated intentionally.',
+        'Frontend implementation is complete; cloud persistence and public walkthrough captures remain separate.',
+      sourceStatus: 'Local experimental build; architecture walkthrough available on interview.',
       nextIteration:
-        'Connect relational persistence and publish an interactive demo deployment.',
+        'Connect PostgreSQL/Supabase persistence and publish an interactive demo deployment.',
       stack: ['React', 'TypeScript', 'Frontend Architecture'],
     },
   },
@@ -650,35 +954,47 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'K/',
     title: 'Killzone AI',
     domain: 'Applied AI Workflow',
+    category: 'Experimental Build',
     stage: 'Complete',
     year: '2026',
     tagline: 'Constrained AI execution with inspectable human review.',
     summary:
-      'Independent AI-enabled application build constraining prompt inputs and surfacing structured outputs for human review before downstream execution.',
+      'Experimental applied-AI application constraining prompt inputs with typed schemas and surfacing structured outputs for human approval before downstream execution.',
     caseStudy: {
       documented: false,
-      publicEvidenceLabel: 'Details and assets requested',
-      roleSummary: 'Independent product design and full-stack build.',
+      publicEvidenceLabel: 'Experimental build complete; public walkthrough pending',
+      roleSummary: 'Independent architecture design and full-stack prototype build.',
       statusNote: 'Complete · Public walkthrough pending',
       problem:
-        'Analytical AI workflows lose reliability when prompt logic, application state, and output verification live in separate tools.',
+        'Analytical AI workflows lose reliability when prompt logic, application state, and output verification live in separate unguarded tools.',
+      context:
+        'Experimental engineering exploration validating typed schema constraints and mandatory human sign-off on model-assisted pipelines.',
       contribution:
-        'Designed and implemented the end-to-end application interface and typed workflow boundary.',
+        'Designed and implemented the end-to-end interface and explicit AI boundary validation layer.',
+      architectureSummary:
+        'Guarded execution pipeline: structured form inputs → typed LLM prompt wrapper → structured output validation → explicit human review queue prior to downstream dispatch.',
       outcome:
         'Enforces explicit input schemas and a mandatory human review gate before downstream AI workflow actions fire.',
+      technicalChallenge:
+        'Unconstrained LLM responses frequently drift from downstream API expectations. Wrapping prompts in strict validation schemas and staging outputs in a human approval state removes silent execution failures.',
       decisions: [
         'Constrain AI steps to explicit inputs and inspectable structured outputs.',
         'Keep human approval central before any downstream action runs.',
       ],
+      technologies: [
+        { name: 'TypeScript & Next.js', role: 'End-to-end typed schema contracts between UI and API routes' },
+        { name: 'Applied AI', role: 'Constrained structured generation with explicit human sign-off' },
+      ],
       systemSummary:
-        'Completed application build awaiting public walkthrough preparation.',
+        'Completed experimental application build exploring human-in-the-loop AI verification.',
       systemPoints: [
         'Completed full-stack application build',
         'Explicit AI boundary and output inspection design',
       ],
       truthAndBoundaries:
-        'Listed in the project index for full context; public walkthrough and deployment link are pending.',
-      nextIteration: 'Publish recorded architecture walkthrough.',
+        'Listed transparently as a completed experimental build; public live deployment URL is not yet published.',
+      sourceStatus: 'Experimental repository; architectural details available on request.',
+      nextIteration: 'Publish recorded architecture walkthrough and live demo.',
       stack: ['TypeScript', 'React', 'Next.js', 'Applied AI'],
     },
   },
@@ -689,33 +1005,46 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'R→',
     title: 'Relay AI',
     domain: 'CRM & Pipeline Automation',
+    category: 'Experimental Build',
     stage: 'Preview',
     year: '2026',
     tagline: 'Pipeline clarity and human-reviewed follow-ups for lean teams.',
     summary:
-      'Sales pipeline tracking and assisted follow-up drafting built to help small commercial teams act on warm deals without CRM bloat.',
+      'Experimental sales pipeline and assisted follow-up tool built to help lean commercial teams act on warm deals without enterprise CRM bloat.',
     caseStudy: {
       documented: false,
-      publicEvidenceLabel: 'Demo and status requested',
+      publicEvidenceLabel: 'Active preview; interactive sandbox pending',
       roleSummary: 'Independent product architecture and engineering.',
-      statusNote: 'Preview · Active product development',
+      statusNote: 'Preview · Active development under Webspect AI & Dev',
       problem:
         'Lean commercial teams miss warm follow-ups when traditional CRMs demand heavy manual data entry at every step.',
+      context:
+        'Exploratory SaaS tool modeling lean deal-stage visibility combined with Postgres-backed context and editable outreach drafts.',
       contribution:
-        'Shaping pipeline state transitions, deal visibility, and human-reviewed outreach drafting.',
+        'Modeling pipeline state transitions, deal visibility queues, and human-reviewed outreach drafting.',
+      architectureSummary:
+        'Relational deal tracker: PostgreSQL stores structured deal stages and follow-up timers; assisted drafting proposes context-aware notes gated by human editing before dispatch.',
       outcome:
         'Cuts CRM configuration overhead down to typed pipeline stages with editable, human-approved follow-up drafts.',
+      technicalChallenge:
+        'Auto-sending generic AI sales emails damages brand trust immediately. Designing drafts strictly as editable pre-fills anchored to explicit pipeline state transitions preserves authenticity while removing blank-page friction.',
       decisions: [
         'Prioritize follow-up visibility over dense configuration screens.',
         'Require human review and editability on every assisted outreach draft.',
       ],
-      systemSummary: 'Active product preview under Webspect AI & Dev.',
+      technologies: [
+        { name: 'TypeScript & React', role: 'Responsive pipeline columns and draft review workbench' },
+        { name: 'PostgreSQL', role: 'Normalized deal stage history and follow-up due timestamps' },
+        { name: 'AI Workflows', role: 'Draft assistance strictly bounded to human review' },
+      ],
+      systemSummary: 'Active experimental preview under Webspect AI & Dev.',
       systemPoints: [
         'Typed lead pipeline state transitions',
         'Human-in-the-loop follow-up drafting',
       ],
       truthAndBoundaries:
         'In active preview; public sandbox credentials and customer usage numbers are not yet published.',
+      sourceStatus: 'In active preview; architecture notes available on interview.',
       nextIteration: 'Publish interactive pipeline preview.',
       stack: ['TypeScript', 'React', 'PostgreSQL', 'AI Workflows'],
     },
@@ -727,25 +1056,36 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'F_',
     title: 'FarmCare Zim',
     domain: 'AgriTech Field Ops',
+    category: 'Experimental Build',
     stage: 'In progress',
     year: '2026',
     tagline: 'Mobile-first field tools for farm tasks and incident logs.',
     summary:
-      'Field operations web application for recording daily farm tasks, equipment checks, and livestock incident workflows reliably on mobile devices.',
+      'Field operations web application for recording daily farm tasks, equipment checks, and livestock incident workflows reliably on mid-range mobile devices.',
     caseStudy: {
       documented: false,
-      publicEvidenceLabel: 'Progress screenshots requested',
+      publicEvidenceLabel: 'In progress · Listed on Public CV',
       roleSummary: 'Product scoping and mobile-first full-stack engineering.',
       statusNote: 'In progress · Featured on Public CV',
       problem:
         'Farm operations teams track daily field assignments and equipment/livestock incidents across paper notebooks and informal chat threads.',
+      context:
+        'Built for agricultural field managers and supervisors operating outdoors across variable connectivity in Zimbabwe.',
       contribution:
-        'Designing and building touch-first task queues and structured incident logging workflows.',
+        'Designing and building touch-first task queues and structured incident logging backed by Laravel and SQL.',
+      architectureSummary:
+        'Low-friction React/TypeScript field client paired with PHP/Laravel REST endpoints and structured SQL incident history tables.',
       outcome:
         'Standardizes paper-and-WhatsApp farm incident reports into structured, searchable mobile operational queues.',
+      technicalChallenge:
+        'Complex desktop multi-column forms fail on mid-range phones under bright outdoor sunlight. High-contrast touch targets and concise two-step incident capture increase field compliance.',
       decisions: [
         'Optimize layouts for outdoor readability on mid-range smartphones.',
         'Keep incident reporting concise so field staff complete logs reliably.',
+      ],
+      technologies: [
+        { name: 'React & TypeScript', role: 'Touch-friendly task queues and incident intake views' },
+        { name: 'PHP / Laravel & SQL', role: 'Structured API validation and durable operational log storage' },
       ],
       systemSummary: 'Active agriculture operations web application build.',
       systemPoints: [
@@ -753,7 +1093,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Structured operational history for farm managers',
       ],
       truthAndBoundaries:
-        'In active development; progress screenshots and pilot results will be published upon field testing.',
+        'In active development; progress screenshots and field pilot metrics will be published upon testing.',
+      sourceStatus: 'Active build; architecture walkthrough available on interview.',
       nextIteration: 'Finalize field incident workflows and capture UI walkthrough.',
       stack: ['React', 'TypeScript', 'PHP / Laravel', 'SQL'],
     },
@@ -765,29 +1106,41 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'H°',
     title: 'Hotel Management',
     domain: 'Hospitality Operations',
+    category: 'Experimental Build',
     stage: 'In progress',
     year: '2026',
     tagline: 'Unifying room readiness, bookings, and front-desk handoffs.',
     summary:
-      'Hospitality operations software replacing manual booking sheets and verbal housekeeping updates with role-based room turnover state.',
+      'Hospitality operations build replacing manual booking sheets and verbal housekeeping updates with role-based room turnover state.',
     caseStudy: {
       documented: false,
-      publicEvidenceLabel: 'Brief and screenshots requested',
-      roleSummary: 'Full-stack product engineering and domain modeling.',
-      statusNote: 'In progress · Public scope being defined',
+      publicEvidenceLabel: 'In progress · Public brief documented',
+      roleSummary: 'Full-stack product engineering and relational domain modeling.',
+      statusNote: 'In progress · Public scope documented',
       problem:
-        'Independent hospitality properties coordinate room bookings on spreadsheets while relaying housekeeping status verbally.',
+        'Independent hospitality properties coordinate room bookings on spreadsheets while relaying housekeeping turnover status verbally.',
+      context:
+        'Targeting boutique lodges and independent hotels requiring clean coordination between front-desk reception and housekeeping staff.',
       contribution:
-        'Modeling reservation state transitions alongside reception and housekeeping workflows.',
+        'Modeling reservation state transitions alongside reception and housekeeping workflows in TypeScript, Laravel, and MySQL.',
+      architectureSummary:
+        'Relational MySQL booking/room-state schema driven by Laravel API guards distinguishing Available, Occupied, Dirty, and Ready turnover transitions.',
       outcome:
         'Gives reception and housekeeping one shared source of truth for room readiness and guest turnover.',
+      technicalChallenge:
+        'Concurrent room check-ins and housekeeping updates cause race conditions without strict turnover state transitions. Explicit Laravel transaction locks enforce deterministic room readiness before check-in assignment.',
       decisions: [
         'Maintain a single source of truth for room readiness and arrivals.',
-        'Separate reception desk and operations views cleanly.',
+        'Separate reception desk and housekeeping operations views cleanly.',
       ],
-      systemSummary: 'Operations product currently in active scoping and implementation.',
+      technologies: [
+        { name: 'Laravel & MySQL', role: 'Transactional room-state machine and reservation indexing' },
+        { name: 'TypeScript & Tailwind CSS', role: 'Fast reception turnover board and housekeeping mobile checklist' },
+      ],
+      systemSummary: 'Operations product currently in active domain modeling and implementation.',
       systemPoints: ['Room status & turnover workflow', 'Reservation & handoff view'],
-      truthAndBoundaries: 'In progress; public brief and interface screenshots are pending.',
+      truthAndBoundaries: 'In progress; public brief documented and interface captures pending.',
+      sourceStatus: 'Active build; schema and state model available to discuss in interview.',
       nextIteration: 'Publish public scope brief and UI captures.',
       stack: ['TypeScript', 'Laravel', 'MySQL', 'Tailwind CSS'],
     },
@@ -799,6 +1152,7 @@ export const PROJECTS: ProjectEntry[] = [
     monogram: 'T↗',
     title: 'TowMate',
     domain: 'Mobility Dispatch',
+    category: 'Experimental Build',
     stage: 'In progress',
     year: '2026',
     tagline: 'Dependable roadside recovery & transparent operator dispatch.',
@@ -806,22 +1160,33 @@ export const PROJECTS: ProjectEntry[] = [
       'Roadside assistance dispatch concept replacing ambiguous arrival estimates with clear operator checkpoints and low-stress motorist intake.',
     caseStudy: {
       documented: false,
-      publicEvidenceLabel: 'Brief and prototype requested',
-      roleSummary: 'Product exploration and prototype engineering.',
-      statusNote: 'In progress · Brief and prototype underway',
+      publicEvidenceLabel: 'Experimental prototype underway',
+      roleSummary: 'Product exploration and frontend prototype engineering.',
+      statusNote: 'In progress · Prototype underway',
       problem:
         'Roadside breakdowns create high stress when motorists receive no structured dispatch confirmation or arrival checkpoint updates.',
+      context:
+        'Exploratory mobility build designed for strained emergency situations on mobile devices.',
       contribution:
-        'Exploring streamlined mobile request flows and operator coordination checkpoints.',
+        'Exploring streamlined mobile request flows and discrete operator coordination checkpoints.',
+      architectureSummary:
+        'Checkpoint-driven dispatch flow backed by Supabase real-time status states connecting motorist intake to recovery operator milestones.',
       outcome:
         'Structures stressful roadside recovery requests into explicit dispatch milestones rather than unverified wait estimates.',
+      technicalChallenge:
+        'Stranded motorists struggle with complex forms or opaque loading spinners. Minimizing intake steps and rendering discrete dispatch milestones reduces uncertainty.',
       decisions: [
         'Keep the emergency request flow minimal under stressful conditions.',
         'Surface discrete dispatch checkpoints instead of vague wait times.',
       ],
+      technologies: [
+        { name: 'TypeScript & Next.js', role: 'Low-friction mobile intake and milestone state display' },
+        { name: 'Supabase', role: 'Auth and real-time dispatch checkpoint row updates' },
+      ],
       systemSummary: 'Early-stage mobility prototype under exploration.',
       systemPoints: ['Motorist request intake', 'Operator dispatch status tracking'],
-      truthAndBoundaries: 'Exploratory build in progress; prototype captures and brief pending.',
+      truthAndBoundaries: 'Exploratory build in progress; prototype captures pending.',
+      sourceStatus: 'Early prototype; design reasoning available on request.',
       nextIteration: 'Complete clickable dispatch prototype.',
       stack: ['TypeScript', 'React', 'Next.js', 'Supabase'],
     },
@@ -965,7 +1330,7 @@ export const TECH_PROOF_MAP: Record<string, TechProofDetail> = {
     group: 'Systems & Storage',
     experience:
       'Production backend services, business logic enforcement, and Paynow payment integrations across commercial web applications.',
-    usedIn: ['Sichel Technologies', 'Webspect Client Systems', 'FarmCare Zim'],
+    usedIn: ['Sichel Technologies', 'Chigs Client Systems', 'FarmCare Zim'],
     projectSlug: 'farmcare-zim',
   },
   Laravel: {
@@ -1038,18 +1403,18 @@ export const FULL_SKILLS_MATRIX = [
   },
   {
     category: 'Backend',
-    items: 'PHP · Laravel · Python · REST APIs · Paynow Payment Integrations · Authentication & RBAC',
+    items: 'PHP · Laravel · Python · Flask · REST APIs · Paynow Payment Integrations · Authentication & RBAC',
   },
   {
-    category: 'Data',
+    category: 'Databases',
     items: 'PostgreSQL · MySQL · Supabase · SQLite · Redis · Elasticsearch · D3.js · Web Worker CSV Processing',
   },
   {
-    category: 'AI & Automation',
+    category: 'AI Systems & Agentic',
     items: 'OpenAI & Gemini APIs · n8n Workflow Automation · TensorFlow (CNN Imaging) · Deterministic Boundaries',
   },
   {
-    category: 'Delivery',
+    category: 'Deployment & Delivery',
     items: 'Git · Pull-Request Code Review · Docker · CI/CD · Linux · Automated Testing · Vercel Deployments',
   },
 ];
@@ -1061,14 +1426,14 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     stage: 'Engineering Leadership',
     role: 'Lead Software Engineer',
     organization: 'Sichel Technologies',
-    locationOrScope: 'Role context only · internal work is private',
-    headline: 'Owning delivery with a team.',
+    locationOrScope: 'Full-Stack Leadership · Internal work protected by NDA',
+    headline: 'Owning technical architecture, PR quality, and team delivery.',
     summary:
-      'As Lead Software Engineer, I architect and deliver software for live business operations—driving technical decisions, reviewing code across the stack, and mentoring engineers.',
+      'As Lead Software Engineer, I own architecture decisions, schema design, code review standards, and end-to-end delivery across internal operational business applications.',
     highlights: [
-      'Lead engineering delivery for business applications from requirements and system design through implementation and release.',
-      'Build and review frontend, backend, and SQL database features while improving testing coverage and deployment consistency.',
-      'Mentor two junior developers through structured PR feedback and engineering standards.',
+      'Own full-stack feature architecture from ambiguous operational requirements and SQL schema planning through React/TypeScript UIs, PHP/Laravel APIs, and production releases.',
+      'Enforce authorization boundaries, query performance hygiene, automated testing, and consistent deployment discipline across repositories.',
+      'Mentor two junior developers through structured pull-request code reviews, debugging walkthroughs, and maintainable TypeScript/SQL conventions.',
     ],
   },
   {
@@ -1077,14 +1442,14 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     stage: 'Independent Practice',
     role: 'Web Developer & Founder',
     organization: 'Webspect AI & Dev',
-    locationOrScope: 'Formerly Webspect IT Solutions',
-    headline: 'Shipping full-stack products from zero to live.',
+    locationOrScope: 'Formerly Webspect IT Solutions · Public SaaS & Client Work',
+    headline: 'Shipping full-stack products and client platforms from zero to live.',
     summary:
-      'Through Webspect AI & Dev, I partner with businesses and ship independent SaaS, marketplace, and applied-AI products end-to-end.',
+      'Through Webspect AI & Dev, I partner directly with businesses and ship independent SaaS, FinOps, PropTech, and applied-AI products end-to-end.',
     highlights: [
-      'Architected and deployed production SaaS platforms and portals including CoverPulse, Quotivo, Outstanding, Lolwapa, Remindwell, MARIKETI, and PetNest Zimbabwe.',
-      'Develop full-stack features across TypeScript, React, Next.js, PHP, Laravel, and relational SQL databases.',
-      'Delivered live client platforms including Mist Corporate Services (mist.co.zw) and Multivate Construction.',
+      'Architected and deployed live SaaS platforms including Analytico 2.0, CoverPulse, Quotivo, Outstanding, Lolwapa, Remindwell, MARIKETI, and PetNest Zimbabwe.',
+      'Shipped live commercial client platforms including Mist Corporate Services (mist.co.zw) and Multivate Construction.',
+      'Design deterministic business rule engines paired with bounded AI synthesis and resilient mobile-first interfaces.',
     ],
   },
   {
@@ -1093,13 +1458,13 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     stage: 'Industry Internship',
     role: 'Web Development Intern',
     organization: 'Chigs Technologies',
-    locationOrScope: 'Production web & payment integration',
-    headline: 'Shipping client features and payment rails.',
+    locationOrScope: 'Production Web Applications & Payment Integration',
+    headline: 'Shipping client features and live Paynow payment rails.',
     summary:
-      'Built commercial application features, payment integrations, and responsive frontends in active client engagements.',
+      'Collaborated inside an active engineering team to deliver commercial web application features, electronic payment integrations, and responsive frontends.',
     highlights: [
-      'Developed and maintained production web and application features across active client accounts.',
-      'Integrated Paynow payment flows and improved responsive mobile/desktop interfaces.',
+      'Developed, tested, and maintained production web application modules across active commercial client accounts.',
+      'Integrated Paynow electronic payment verification workflows and improved mobile/desktop interface reliability.',
     ],
   },
   {
@@ -1109,12 +1474,12 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     role: 'Creative Designer & IT Support Specialist',
     organization: 'Finmas Business Consultancy',
     locationOrScope: 'Zimbabwe',
-    headline: 'Bridging visual clarity and operational IT.',
+    headline: 'Bridging visual clarity and operational IT reliability.',
     summary:
-      'Combined visual communication with frontline technical troubleshooting and internal process documentation.',
+      'Combined client visual communication with frontline hardware/network troubleshooting and clear technical documentation.',
     highlights: [
-      'Produced client marketing materials and structured visual collateral.',
-      'Resolved hardware/network faults and documented repeatable IT procedures.',
+      'Produced structured visual collateral and client-facing brand documentation.',
+      'Diagnosed workplace hardware/network issues and authored repeatable IT support procedures.',
     ],
   },
 ];

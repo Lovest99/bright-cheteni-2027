@@ -1,5 +1,13 @@
 import { FormEvent, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock,
+  Copy,
+  FileText,
+  Globe,
+} from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { TypewriterText } from '../components/TypewriterText';
 
@@ -12,6 +20,33 @@ interface ContactPageProps {
 }
 
 const CONTACT_TYPING = ['work.', 'ship.', 'scale.'];
+
+const INTERVIEW_PRESETS = [
+  {
+    label: 'Full-Stack / Senior Role',
+    track: 'For Teams · Hire Bright' as ConversationTrack,
+    prompt:
+      'We are hiring for a remote Full-Stack Software Engineer role (TypeScript/React + backend/SQL) and would like to schedule an introductory technical call.',
+  },
+  {
+    label: 'Frontend Architect',
+    track: 'For Teams · Hire Bright' as ConversationTrack,
+    prompt:
+      'We are looking for a Senior Frontend Engineer strong in React, TypeScript, accessibility, and performance architecture. Are you available for a 20-minute chat?',
+  },
+  {
+    label: 'Applied AI & Automation',
+    track: 'For Teams · Hire Bright' as ConversationTrack,
+    prompt:
+      'Our team is shipping AI-enabled product workflows and needs an engineer experienced in LLM guardrails and full-stack delivery.',
+  },
+  {
+    label: 'Product / Client Build',
+    track: 'For Founders · Build Together' as ConversationTrack,
+    prompt:
+      'We need a scoped v1 SaaS or commercial platform built cleanly end-to-end and would like to discuss timelines.',
+  },
+];
 
 export function ContactPage({ onOpenCV }: ContactPageProps) {
   const [track, setTrack] = useState<ConversationTrack>(
@@ -36,7 +71,7 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
   };
 
   const handleCopyDraft = async () => {
-    const draft = `To: ${PROFILE.email}\nSubject: [${track}] Portfolio enquiry from ${name}\n\nName: ${name}\nEmail: ${email}\nTrack: ${track}\n\n${message}`;
+    const draft = `To: ${PROFILE.email}\nSubject: [${track}] Interview / Enquiry from ${name}\n\nName: ${name}\nEmail: ${email}\nTrack: ${track}\n\n${message}`;
     try {
       await navigator.clipboard.writeText(draft);
       setCopiedDraft(true);
@@ -44,6 +79,13 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
     } catch {
       setCopiedDraft(false);
     }
+  };
+
+  const handleApplyPreset = (preset: (typeof INTERVIEW_PRESETS)[number]) => {
+    setTrack(preset.track);
+    setMessage(preset.prompt);
+    setError('');
+    setPrepared(false);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -63,19 +105,19 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
   };
 
   const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    `[${track}] Portfolio enquiry from ${name || 'Visitor'}`
+    `[${track}] Interview / Enquiry from ${name || 'Hiring Team'}`
   )}&body=${encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\nTrack: ${track}\n\n${message}`
   )}`;
 
   return (
     <div>
-      {/* Header + Dual Track Cards */}
+      {/* Header + Remote Hiring Readiness + Dual Track Cards */}
       <section className="py-10 sm:py-12 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="max-w-[1200px] mx-auto px-6 space-y-8">
+        <div className="max-w-[1200px] mx-auto px-6 space-y-7">
           <header className="space-y-4 max-w-2xl">
             <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-              CONTACT / NEXT CONVERSATION
+              HIRING &amp; INTERVIEWS · {PROFILE.availability}
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight [text-wrap:balance]">
               <span className="heading-gradient-primary">
@@ -89,10 +131,32 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
               </span>
             </h1>
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              A role with real technical ownership? A product that needs a
-              thoughtful build? Share the context and the next decision.
+              Evaluating candidates for a remote Full-Stack, Frontend, or Applied
+              AI engineering team? Reach out directly via email, LinkedIn, or
+              WhatsApp—or prefill an interview note below in one click.
             </p>
           </header>
+
+          {/* Recruiter Timezone & Readiness Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white/90 dark:bg-[#0D1117]/90 border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-200">
+              <Globe
+                className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] shrink-0"
+                aria-hidden="true"
+              />
+              <span>{PROFILE.location}</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-200">
+              <Clock
+                className="w-4 h-4 text-[#0D9488] dark:text-[#34D399] shrink-0"
+                aria-hidden="true"
+              />
+              <span>{PROFILE.timezone}</span>
+            </div>
+            <div className="flex items-center gap-2.5 font-mono text-[#0D9488] dark:text-[#34D399] font-semibold">
+              <span>Ready for live technical &amp; architecture interviews</span>
+            </div>
+          </div>
 
           {/* Dual Track Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -102,13 +166,14 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
             >
               <div className="space-y-1.5">
                 <div className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                  01. FOR TEAMS · HIRE BRIGHT
+                  01. FOR HIRING MANAGERS &amp; RECRUITERS · EMAIL
                 </div>
                 <h2 className="font-display text-xl font-bold text-[#090C11] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#93C5FD] transition-colors">
-                  Engineering leadership &amp; hands-on product delivery
+                  Schedule an engineering interview
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Open a pre-addressed email for senior/lead engineering roles.
+                  Opens your mail client pre-addressed to {PROFILE.email} for
+                  Full-Stack, Frontend, or Applied AI roles.
                 </p>
               </div>
               <ArrowUpRight
@@ -125,14 +190,14 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
             >
               <div className="space-y-1.5">
                 <div className="text-xs font-mono text-[#0D9488] dark:text-[#34D399] font-semibold">
-                  02. FOR FOUNDERS · WHATSAPP
+                  02. FAST DIRECT MESSAGE · WHATSAPP
                 </div>
                 <h2 className="font-display text-xl font-bold text-[#090C11] dark:text-white group-hover:text-[#0D9488] dark:group-hover:text-[#6EE7B7] transition-colors">
-                  Build with Bright
+                  Message Bright directly ({PROFILE.whatsappNumber})
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Start a conversation about your product and its first useful
-                  release.
+                  Fast response for interview scheduling, technical follow-ups,
+                  or scoped product engineering builds.
                 </p>
               </div>
               <ArrowUpRight
@@ -222,15 +287,34 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div className="space-y-1">
                     <div className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                      01. SEND THE CONTEXT
+                      01. INTERVIEW OR PROJECT BRIEF
                     </div>
                     <h2 className="font-display text-2xl font-bold text-[#090C11] dark:text-white">
                       Start the conversation.
                     </h2>
                     <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Three fields. Your email app opens with the message ready
-                      so you can review it before sending.
+                      Pick a quick role template or write your own note. Your
+                      email app opens with the draft ready to send.
                     </p>
+                  </div>
+
+                  {/* Quick Recruiter Templates */}
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      QUICK TEMPLATES
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {INTERVIEW_PRESETS.map((preset) => (
+                        <button
+                          key={preset.label}
+                          type="button"
+                          onClick={() => handleApplyPreset(preset)}
+                          className="px-2.5 py-1.5 text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0D1117] text-slate-700 dark:text-slate-300 hover:border-[#2563EB] dark:hover:border-[#38BDF8] hover:text-[#090C11] dark:hover:text-white transition-colors cursor-pointer"
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg w-fit">
@@ -279,14 +363,14 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
                         htmlFor="contact-email"
                         className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                       >
-                        Email
+                        Work email
                       </label>
                       <input
                         id="contact-email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
+                        placeholder="hiring@company.com"
                         className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#0D1117] border border-slate-200 dark:border-slate-700 rounded-lg text-[#090C11] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8] focus:ring-2 focus:ring-[#2563EB]/15"
                         required
                       />
@@ -298,14 +382,14 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
                       htmlFor="contact-brief"
                       className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
                     >
-                      What would you like to discuss?
+                      Role scope or project context
                     </label>
                     <textarea
                       id="contact-brief"
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share the role, the product, or the engineering problem..."
+                      placeholder="Share the role, engineering team focus, or interview timeline..."
                       className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#0D1117] border border-slate-200 dark:border-slate-700 rounded-lg text-[#090C11] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8] focus:ring-2 focus:ring-[#2563EB]/15 resize-y"
                       required
                     />
@@ -324,7 +408,7 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
                   >
-                    <span>Prepare email</span>
+                    <span>Prepare email draft</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </form>
@@ -334,10 +418,10 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
             <aside className="lg:col-span-5 bg-white/95 dark:bg-[#090C11]/95 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="space-y-1">
                 <div className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                  DIRECT CONTACT
+                  VERIFIED CONTACT CHANNELS
                 </div>
                 <h2 className="font-display text-xl font-bold text-[#090C11] dark:text-white">
-                  Good work starts with a conversation.
+                  One click to email, call, or inspect CV.
                 </h2>
               </div>
 
@@ -401,7 +485,7 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 font-semibold text-[#090C11] dark:text-white hover:text-[#2563EB] dark:hover:text-[#38BDF8]"
                   >
-                    <span>Connect on LinkedIn</span>
+                    <span>linkedin.com/in/bright-cheteni-6a2597177</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -415,24 +499,25 @@ export function ContactPage({ onOpenCV }: ContactPageProps) {
                       href={PROFILE.cvPdfUrl}
                       target="_blank"
                       rel="noreferrer"
+                      type="application/pdf"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors"
                     >
                       <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Download public CV</span>
+                      <span>Download PDF</span>
                     </a>
                     <button
                       type="button"
                       onClick={onOpenCV}
                       className="text-xs font-semibold text-[#2563EB] dark:text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer"
                     >
-                      Inspect in browser
+                      Inspect CV in browser
                     </button>
                   </div>
                 </div>
               </div>
 
               <p className="text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-200 dark:border-slate-800">
-                Based in Zimbabwe. Open to global remote opportunities.
+                {PROFILE.location}. {PROFILE.timezone}.
               </p>
             </aside>
           </div>
