@@ -7,6 +7,8 @@ export interface ProjectCaseStudy {
   statusNote: string;
   problem: string;
   contribution: string;
+  outcome: string;
+  technicalChallenge?: string;
   decisions: string[];
   systemSummary: string;
   systemPoints: string[];
@@ -94,14 +96,14 @@ export interface FieldNote {
 export const PROFILE = {
   monogram: 'BC.',
   name: 'Bright Cheteni',
-  shortRole: 'Software & AI Systems Engineer',
-  fullTitle: 'Software Engineer · Full-Stack Systems & Applied AI',
+  shortRole: 'Full-Stack Software Engineer',
+  fullTitle: 'Full-Stack Software Engineer (AI & Automation)',
   availability: 'Open to Software Engineering roles',
-  location: 'Zimbabwe · Working globally',
-  heroHeadline: 'Complex ideas.',
-  heroHeadlineAccent: 'Working systems.',
+  location: 'Zimbabwe · Available for remote opportunities',
+  heroHeadline: 'Full-stack software & AI systems',
+  heroHeadlineAccent: 'that solve real problems.',
   heroLead:
-    'I architect and ship production software end-to-end—combining TypeScript and React interfaces, reliable APIs and relational schemas, and bounded AI workflows built for real operations.',
+    'Lead Software Engineer building production TypeScript/React applications, relational backends, and bounded AI workflows—with 10 live systems shipped across SaaS, marketplaces, and client portals.',
   email: 'bright@webspectit.com',
   hiringMailto:
     'mailto:bright@webspectit.com?subject=Software%20Engineering%20role%20for%20Bright',
@@ -112,6 +114,10 @@ export const PROFILE = {
     'https://wa.me/263787679376?text=Hi%20Bright%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk.',
   linkedinUrl: 'https://www.linkedin.com/in/bright-cheteni-6a2597177/',
   cvPdfUrl: '/Bright_Cheteni_Public_CV.pdf',
+  heroPortraitImage:
+    '/assets/aistudio/file_00000000813482118435f0e94e4c6f80_53556ef4.png',
+  heroPortraitAlt:
+    'Bright Cheteni holding an open MacBook and custom monogram coffee mug',
   portraitImage: '/bright-cheteni-portrait.webp',
   portraitAlt: 'Bright Cheteni at a desk with a Zimbabwe flag',
   mistPosterImage: '/mist-scroll-poster.jpg',
@@ -132,25 +138,25 @@ export const HIRING_SNAPSHOT = [
     index: '01',
     label: 'Engineering Leadership',
     value: 'Lead Software Engineer',
-    detail: 'Sichel Technologies · Owns architecture, delivery, code reviews & mentoring',
+    detail: 'Sichel Technologies · Owns specs, architecture, PR reviews & mentoring',
   },
   {
     index: '02',
-    label: 'Shipped Portfolio',
+    label: 'Production Track Record',
     value: '10 Live Systems',
-    detail: 'Multi-tenant SaaS, client portals, marketplaces & operational web apps',
+    detail: 'Shipped multi-role SaaS, marketplaces & portals inspectable on Vercel',
   },
   {
     index: '03',
     label: 'CS & Applied AI',
     value: 'BSc Computer Science',
-    detail: 'NUST (2020–2024) · TensorFlow CNN medical imaging & LLM workflows',
+    detail: 'NUST (2020–2024) · TensorFlow CNN medical imaging & agent workflows',
   },
   {
     index: '04',
-    label: 'Interactive Proof',
-    value: 'Live Previews + Lab',
-    detail: 'Inspect 9 deployed Vercel apps live + local Web Worker CSV engine',
+    label: 'Technical Depth',
+    value: 'Worker Sandbox + Code',
+    detail: 'Zero-upload Web Worker CSV engine processing up to 20,000 rows locally',
   },
 ];
 
@@ -177,6 +183,10 @@ export const PROJECTS: ProjectEntry[] = [
         'Business teams either wrestle with slow, opaque BI setup or feed sensitive spreadsheets into black-box AI tools that hallucinate metrics without showing the underlying rows.',
       contribution:
         'Architected both the multi-agent executive BI platform (analytico-20.vercel.app) and the deterministic browser-side CSV engine inside this portfolio Lab.',
+      outcome:
+        'Parses up to 5 MB / 20,000 CSV rows off the main thread in under a second with zero server uploads, while capping chart marks at 200 sampled points to keep scrolling at 60fps.',
+      technicalChallenge:
+        'Large CSV uploads normally freeze React’s main thread or force users to upload private financial data to an API before seeing a single chart. To prevent UI lockups and AI metric hallucinations, I isolated CSV tokenization, quoted-comma handling, numeric inference, and ±2σ outlier computation inside a dedicated Web Worker, exposing the deterministic math directly beside raw inspectable rows while downsampling chart SVGs above 200 points.',
       decisions: [
         'Separate deterministic statistical math (deltas, medians, ±2σ outliers) from LLM interpretation.',
         'Run heavy CSV parsing and numeric inference off the main UI thread inside an isolated Web Worker.',
@@ -207,7 +217,7 @@ export const PROJECTS: ProjectEntry[] = [
     domain: 'Healthcare Workforce SaaS',
     stage: 'Live',
     year: '2026',
-    tagline: 'Coverage, without the chaos.',
+    tagline: 'Deterministic shift eligibility and automated care coverage.',
     summary:
       'Workforce shift intelligence for aged-care, senior-living, disability-support, and home-care teams—automating eligible shift cover across AU, US, UK, and CA.',
     caseStudy: {
@@ -218,7 +228,11 @@ export const PROJECTS: ProjectEntry[] = [
       problem:
         'When care staff call out unexpectedly, coordinators waste critical hours manually messaging unqualified rosters across spreadsheets, risking compliance gaps and disrupted care.',
       contribution:
-        'Designed and built the deterministic shift-matching product experience, automated offer orchestration narrative, and coverage analytics views.',
+        'Designed and built the deterministic shift-matching product workflow, automated offer orchestration screens, and multi-region coverage analytics.',
+      outcome:
+        'Replaces ad-hoc roster spreadsheets with a deterministic qualification gate so every automated shift offer respects care compliance rules across AU, US, UK, and CA.',
+      technicalChallenge:
+        'Broadcasting urgent open shifts to an entire care roster causes alert fatigue and regulatory violations if unqualified or double-booked workers accept first. I modeled qualification and availability checks as a deterministic pre-filter step prior to offer dispatch so coordinators audit eligibility state rather than guessing.',
       decisions: [
         'Enforce deterministic eligibility rules before triggering automated multi-channel shift offers.',
         'Model coverage gaps clearly so coordinators see open shifts, pending offers, and confirmed cover in one pass.',
@@ -248,7 +262,7 @@ export const PROJECTS: ProjectEntry[] = [
     domain: 'Commercial FinOps SaaS',
     stage: 'Live',
     year: '2026',
-    tagline: 'Commercial quoting, smart invoicing & revision-locked delivery.',
+    tagline: 'Commercial quoting, smart invoicing & revision-locked approvals.',
     summary:
       'End-to-end commercial billing workflow generating AI-assisted quotations and smart invoices with revision-locked approvals, auto-emailed sign-offs, and WhatsApp/portal sharing.',
     caseStudy: {
@@ -260,6 +274,10 @@ export const PROJECTS: ProjectEntry[] = [
         'Service teams lose revenue and scope alignment when quotes live in static PDFs—clients debate outdated versions, approvals happen over scattered chats, and invoicing lags behind sign-off.',
       contribution:
         'Built the quoting-to-invoice state machine supporting AI-assisted line-item drafting, immutable revision locking on approval, and multi-channel client sharing.',
+      outcome:
+        'Eliminates post-approval scope drift by freezing signed quote revisions and generating matching invoices and client share links from a single state record.',
+      technicalChallenge:
+        'Standard document builders let sellers edit line items after sending a PDF, causing billing disputes when client approval references an earlier revision. I separated editable draft states from immutable signed revisions so approved invoices inherit exact snapshot totals.',
       decisions: [
         'Lock quote revisions immutably once approved so invoiced scope matches signed terms.',
         'Pair automated email notifications on sign-off with instant shareable WhatsApp, LinkedIn, and portal links.',
@@ -301,6 +319,10 @@ export const PROJECTS: ProjectEntry[] = [
         'Accounting and advisory firms spend hours chasing missing tax returns, IDs, and financial statements across buried email threads while clients forget which files remain outstanding.',
       contribution:
         'Architected a dual-surface workflow separating the internal firm tracking workspace from a clean, friction-free public upload portal for clients.',
+      outcome:
+        'Replaces ambiguous email follow-ups with structured item-by-item document checklists so advisors track missing files at a glance while clients upload without portal passwords.',
+      technicalChallenge:
+        'Requiring clients to create and remember portal passwords tanks submission completion rates, while open unverified links create security exposure. Separating internal advisor queues from checklist-scoped upload surfaces keeps submission friction near zero without exposing internal workspaces.',
       decisions: [
         'Remove client login friction on the public upload portal while preserving clear per-document status checklists.',
         'Give firm advisors an exception-first dashboard showing outstanding vs. submitted items immediately.',
@@ -342,6 +364,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Property managers coordinate leases, rent tracking, tenant repair tickets, and external artisans across disconnected spreadsheets and chat groups, losing accountability on every handoff.',
       contribution:
         'Designed and implemented a three-surface operational system aligning property managers, tenants, and maintenance vendors under shared state.',
+      outcome:
+        'Consolidates rent visibility, tenant maintenance intake, and DiscHub vendor work-order tracking into role-specific interfaces instead of scattered WhatsApp threads.',
       decisions: [
         'Isolate role-appropriate views across manager operations, tenant self-service, and vendor dispatch.',
         'Track maintenance tickets from tenant submission through vendor assignment and completion.',
@@ -383,6 +407,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Outpatient clinics lose practitioner hours daily to missed appointments and manual phone confirmation calls across rigid scheduling calendars.',
       contribution:
         'Engineered a focused scheduling and patient-confirmation interface balancing front-desk daily operations with frictionless online booking.',
+      outcome:
+        'Surfaces unconfirmed patient bookings directly in the daily clinic queue and replaces manual confirmation dialing with structured digital confirmation.',
       decisions: [
         'Highlight unconfirmed appointments early in the daily clinic operations queue.',
         'Keep online patient booking minimal and mobile-friendly to prevent form drop-off.',
@@ -424,6 +450,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Prospective residential and commercial construction clients hesitate to reach out when contractors offer zero upfront cost visibility or clear regulatory credentials.',
       contribution:
         'Engineered an interactive 60-second project cost range estimator paired with clear PRAZ/CIFOZ credibility and structured project intake.',
+      outcome:
+        'Gives residential and civil clients transparent planning estimates in under 60 seconds while qualifying incoming project enquiries with scope parameters.',
       decisions: [
         'Lead with an interactive transparent cost-range estimator to qualify leads before consultation.',
         'Elevate PRAZ registration and CIFOZ affiliation early for institutional and diaspora trust.',
@@ -465,6 +493,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Cross-border and regional livestock buyers face fragmented informal brokers, unverified herd health claims, and high risk between price agreement and physical handover.',
       contribution:
         'Designed and built the verified marketplace discovery interface, trust-layer structure, and end-to-end negotiation-to-handover user journey.',
+      outcome:
+        'Replaces informal broker chains with verified farmer listings and milestone-driven discovery-to-handover visibility spanning 54 African markets.',
       decisions: [
         'Surface farmer verification status and herd attributes directly in discovery cards.',
         'Structure transactions cleanly across listing discovery, negotiation, and verified handover.',
@@ -506,6 +536,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Pet adoption, rehoming, and responsible breeding in Zimbabwe previously relied on unvetted classifieds and noisy social groups with zero shelter verification or structured search.',
       contribution:
         'Built the multi-intent discovery marketplace unifying adoption, fostering, vetted breeders, animal shelters, and local pet services.',
+      outcome:
+        'Unifies five disconnected user intents (adopt, foster, buy, rehome, pet services) behind verified shelter profiles on mobile networks across Zimbabwe.',
       decisions: [
         'Support distinct user intents (adopt, foster, buy, rehome, services) without splintering navigation.',
         'Make shelter and breeder verification visible before initiating contact.',
@@ -548,6 +580,8 @@ export const PROJECTS: ProjectEntry[] = [
       problem:
         'Mist Corporate Services offers company registration, accounting, compliance, licensing, and advisory services. Visitors need to understand offerings quickly and reach the right enquiry path.',
       contribution: 'Web development and information architecture.',
+      outcome:
+        'Clarified complex corporate compliance and registration packages into direct, mobile-accessible client enquiry funnels running live at mist.co.zw.',
       decisions: [
         'Organize services and packages around concrete client questions.',
         'Keep enquiry paths visible across both mobile and desktop viewports.',
@@ -588,6 +622,8 @@ export const PROJECTS: ProjectEntry[] = [
       problem:
         'Personal planning tools scatter tasks, priorities, and review context across disconnected views. LifeOS brings them into one coherent workflow.',
       contribution: 'Independent product: interface and frontend engineering.',
+      outcome:
+        'Consolidated daily execution, weekly review cycles, and priority tracking into one reusable component architecture prepared for database persistence.',
       decisions: [
         'Use repeatable interface patterns across daily and weekly planning flows.',
         'Keep primary navigation predictable as feature depth scales.',
@@ -628,6 +664,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Analytical AI workflows lose reliability when prompt logic, application state, and output verification live in separate tools.',
       contribution:
         'Designed and implemented the end-to-end application interface and typed workflow boundary.',
+      outcome:
+        'Enforces explicit input schemas and a mandatory human review gate before downstream AI workflow actions fire.',
       decisions: [
         'Constrain AI steps to explicit inputs and inspectable structured outputs.',
         'Keep human approval central before any downstream action runs.',
@@ -665,6 +703,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Lean commercial teams miss warm follow-ups when traditional CRMs demand heavy manual data entry at every step.',
       contribution:
         'Shaping pipeline state transitions, deal visibility, and human-reviewed outreach drafting.',
+      outcome:
+        'Cuts CRM configuration overhead down to typed pipeline stages with editable, human-approved follow-up drafts.',
       decisions: [
         'Prioritize follow-up visibility over dense configuration screens.',
         'Require human review and editability on every assisted outreach draft.',
@@ -701,6 +741,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Farm operations teams track daily field assignments and equipment/livestock incidents across paper notebooks and informal chat threads.',
       contribution:
         'Designing and building touch-first task queues and structured incident logging workflows.',
+      outcome:
+        'Standardizes paper-and-WhatsApp farm incident reports into structured, searchable mobile operational queues.',
       decisions: [
         'Optimize layouts for outdoor readability on mid-range smartphones.',
         'Keep incident reporting concise so field staff complete logs reliably.',
@@ -737,6 +779,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Independent hospitality properties coordinate room bookings on spreadsheets while relaying housekeeping status verbally.',
       contribution:
         'Modeling reservation state transitions alongside reception and housekeeping workflows.',
+      outcome:
+        'Gives reception and housekeeping one shared source of truth for room readiness and guest turnover.',
       decisions: [
         'Maintain a single source of truth for room readiness and arrivals.',
         'Separate reception desk and operations views cleanly.',
@@ -769,6 +813,8 @@ export const PROJECTS: ProjectEntry[] = [
         'Roadside breakdowns create high stress when motorists receive no structured dispatch confirmation or arrival checkpoint updates.',
       contribution:
         'Exploring streamlined mobile request flows and operator coordination checkpoints.',
+      outcome:
+        'Structures stressful roadside recovery requests into explicit dispatch milestones rather than unverified wait estimates.',
       decisions: [
         'Keep the emergency request flow minimal under stressful conditions.',
         'Surface discrete dispatch checkpoints instead of vague wait times.',
@@ -987,16 +1033,24 @@ export const TECH_PROOF_MAP: Record<string, TechProofDetail> = {
 
 export const FULL_SKILLS_MATRIX = [
   {
-    category: 'Frontend Engineering',
+    category: 'Frontend',
     items: 'TypeScript · JavaScript · React · Next.js · HTML · CSS · Tailwind CSS · Responsive PWA Design',
   },
   {
-    category: 'Backend & Data Systems',
-    items: 'PHP · Laravel · Python · REST APIs · MySQL · PostgreSQL · Supabase · SQLite · Redis · Elasticsearch',
+    category: 'Backend',
+    items: 'PHP · Laravel · Python · REST APIs · Paynow Payment Integrations · Authentication & RBAC',
   },
   {
-    category: 'AI & Delivery Tooling',
-    items: 'OpenAI & Gemini APIs · n8n Automation · TensorFlow · Git · Docker · CI/CD · Linux · Automated Testing',
+    category: 'Data',
+    items: 'PostgreSQL · MySQL · Supabase · SQLite · Redis · Elasticsearch · D3.js · Web Worker CSV Processing',
+  },
+  {
+    category: 'AI & Automation',
+    items: 'OpenAI & Gemini APIs · n8n Workflow Automation · TensorFlow (CNN Imaging) · Deterministic Boundaries',
+  },
+  {
+    category: 'Delivery',
+    items: 'Git · Pull-Request Code Review · Docker · CI/CD · Linux · Automated Testing · Vercel Deployments',
   },
 ];
 

@@ -84,6 +84,13 @@ export default function App() {
       id="top"
       className="relative min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#07090D] text-[#090C11] dark:text-slate-100 transition-colors duration-200"
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:bg-[#2563EB] focus:rounded-lg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <ScrollPerspectiveBackdrop pathname={pathname} />
 
       <Header

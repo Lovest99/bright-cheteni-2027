@@ -3,10 +3,10 @@ import { PROJECTS } from '../data/portfolio';
 
 function getTitleForPath(pathname: string): string {
   if (pathname === '/' || pathname === '') {
-    return 'Bright Cheteni | AI Systems Engineer & Full-Stack Product Developer';
+    return 'Bright Cheteni — Full-Stack Software Engineer (AI & Systems)';
   }
   if (pathname === '/work') {
-    return 'Selected Work | Bright Cheteni';
+    return 'Selected Work & Live Systems | Bright Cheteni';
   }
   if (pathname.startsWith('/work/')) {
     const slug = pathname.replace('/work/', '').replace(/\/+$/, '');
@@ -29,9 +29,9 @@ function getTitleForPath(pathname: string): string {
     return 'Field Notes | Bright Cheteni';
   }
   if (pathname === '/contact') {
-    return 'Contact | Bright Cheteni';
+    return 'Contact & Hiring | Bright Cheteni';
   }
-  return 'Bright Cheteni | AI Systems Engineer & Full-Stack Product Developer';
+  return 'Bright Cheteni — Full-Stack Software Engineer (AI & Systems)';
 }
 
 function normalizePath(path: string): string {
@@ -47,7 +47,30 @@ export function useRouter() {
   });
 
   useEffect(() => {
-    document.title = getTitleForPath(pathname);
+    const title = getTitleForPath(pathname);
+    document.title = title;
+
+    const fullUrl = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', fullUrl);
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', fullUrl);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', title);
+    }
   }, [pathname]);
 
   useEffect(() => {

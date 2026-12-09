@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { type PointerEvent as ReactPointerEvent, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Command,
-  FileText,
+  Download,
   Maximize2,
 } from 'lucide-react';
 import {
@@ -19,6 +19,7 @@ import { ResilientImage } from '../components/ResilientImage';
 import { ProjectCardVisual } from '../components/ProjectCardVisual';
 import { LiveSitePreview } from '../components/LiveSitePreview';
 import { LivePreviewModal } from '../components/LivePreviewModal';
+import { SpatialPortraitStage } from '../components/SpatialPortraitStage';
 import { TypewriterText } from '../components/TypewriterText';
 import { InteractiveToolkit } from '../components/InteractiveToolkit';
 
@@ -29,10 +30,9 @@ interface HomePageProps {
 }
 
 const HERO_TYPING_PHRASES = [
-  'Working systems.',
-  'Full-stack products.',
-  'Production platforms.',
-  'Dependable backends.',
+  'that solve real problems.',
+  'shipped cleanly to production.',
+  'built for remote teams.',
 ];
 
 const SNAPSHOT_ROUTES: Record<string, string> = {
@@ -44,25 +44,37 @@ const SNAPSHOT_ROUTES: Record<string, string> = {
 
 const MARQUEE_PHRASES = [
   'Open to Software Engineering',
+  'Zimbabwe · Available for remote opportunities',
   '10 Live Production Deployments',
   'TypeScript · React · Next.js · PHP/Laravel · SQL',
-  'Built in Zimbabwe · Working Globally',
   'Lead Software Engineer',
 ];
+
+const handleCardSpotlight = (e: ReactPointerEvent<HTMLElement>) => {
+  if (e.pointerType === 'touch') return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+};
 
 export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) {
   const [previewProject, setPreviewProject] = useState<ProjectEntry | null>(
     null
   );
+  const [showcaseFilter, setShowcaseFilter] = useState<'featured' | 'all'>(
+    'featured'
+  );
 
   const analytico = PROJECTS[0];
-  // Projects 02..10 cover the remaining 8 newly added Vercel systems + Mist Corporate Services (9-card balanced 3x3 showcase)
-  const liveShowcaseGrid = PROJECTS.slice(1, 10);
+  const featuredFour = PROJECTS.slice(1, 5);
+  const moreLiveFive = PROJECTS.slice(5, 10);
+  const visibleCards =
+    showcaseFilter === 'featured' ? featuredFour : PROJECTS.slice(1, 10);
   const journeyPreview = EXPERIENCE_ROLES.slice(0, 2);
 
   return (
     <div>
-      {/* 1. Adaptive Dual-Theme Split Hero + Interactive Hiring Manager Snapshot */}
+      {/* 1. Concrete Split Hero + Above-the-Fold CTAs + Hiring Manager Snapshot */}
       <section className="pt-7 pb-10 sm:pt-9 sm:pb-12">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -82,11 +94,11 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   <span>{PROFILE.location}</span>
                 </p>
 
-                <h1 className="font-display text-[clamp(2.2rem,3.9vw,3.45rem)] font-bold leading-[1.06] tracking-tight [text-wrap:balance]">
+                <h1 className="font-display text-[clamp(2rem,3.65vw,3.15rem)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]">
                   <span className="heading-gradient-primary block">
                     {PROFILE.heroHeadline}
                   </span>
-                  <span className="font-serif italic font-normal block min-h-[1.16em]">
+                  <span className="font-serif italic font-normal block min-h-[1.2em]">
                     <TypewriterText
                       phrases={HERO_TYPING_PHRASES}
                       className="heading-gradient-accent"
@@ -99,66 +111,64 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                 </p>
 
                 <p className="text-xs font-mono text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
-                  <span>Full-stack engineering</span>
+                  <span>TypeScript &amp; React</span>
                   <span
                     className="text-slate-300 dark:text-slate-600"
                     aria-hidden="true"
                   >
                     ·
                   </span>
-                  <span>Multi-tenant SaaS &amp; APIs</span>
+                  <span>PHP / Laravel &amp; SQL</span>
                   <span
                     className="text-slate-300 dark:text-slate-600"
                     aria-hidden="true"
                   >
                     ·
                   </span>
-                  <span>Applied AI systems</span>
+                  <span>Applied AI &amp; Automation</span>
                 </p>
               </div>
 
               <div className="space-y-4 pt-2">
+                {/* Two Unmistakable Primary Above-the-Fold CTAs */}
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onNavigate('/work')}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                    className="group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-all duration-150 active:scale-[0.985] shadow-xs whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
-                    <span>Explore shipped systems</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <span>View Selected Work</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/contact')}
-                    className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#090C11] dark:text-white bg-white/90 dark:bg-[#0D1117]/90 border border-slate-200 dark:border-slate-700 hover:border-[#090C11] dark:hover:border-slate-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-                  >
-                    <span>Hire or interview Bright</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                {/* Hiring Manager Fast Actions */}
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
                   <a
                     href={PROFILE.cvPdfUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#090C11] dark:text-slate-200 hover:text-[#2563EB] dark:hover:text-[#38BDF8] transition-colors py-1.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                    type="application/pdf"
+                    className="group inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#090C11] dark:text-white bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-700 hover:border-[#2563EB] dark:hover:border-[#38BDF8] rounded-lg transition-all duration-150 active:scale-[0.985] whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
-                    <FileText
-                      className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#38BDF8]"
-                      aria-hidden="true"
-                    />
-                    <span>Download Public CV (PDF)</span>
+                    <Download className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] transition-transform duration-150 group-hover:translate-y-0.5" aria-hidden="true" />
+                    <span>Download CV</span>
                   </a>
+                </div>
 
+                {/* Secondary Fast Actions */}
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
                   <button
                     type="button"
                     onClick={onOpenCV}
                     className="hover:text-[#090C11] dark:hover:text-white transition-colors cursor-pointer py-1.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
                     Read CV in browser
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/contact')}
+                    className="text-[#2563EB] dark:text-[#38BDF8] hover:underline underline-offset-4 transition-colors cursor-pointer py-1.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  >
+                    Contact Bright →
                   </button>
 
                   <button
@@ -173,30 +183,16 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
               </div>
             </div>
 
-            {/* Right Column: Bright Cheteni Crisp Studio Plinth */}
+            {/* Right Column: Mature 3D Parallax Cutout Portrait Stage */}
             <div className="lg:col-span-6">
-              <div className="h-72 sm:h-[340px] lg:h-full min-h-[300px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/80 bg-white/95 dark:bg-[#F8FAFC] flex flex-col justify-between shadow-lg dark:shadow-2xl">
-                <div className="relative flex-1 min-h-0 flex items-end justify-center px-4 pt-4 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:18px_18px] bg-[#F8FAFC] overflow-hidden">
-                  <ResilientImage
-                    src={PROFILE.portraitImage}
-                    alt={PROFILE.portraitAlt}
-                    title={PROFILE.name}
-                    className="relative z-10 w-full h-full max-h-[295px] object-contain object-bottom"
-                  />
-                </div>
-                <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1117] flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#090C11] dark:text-white">
-                    {PROFILE.name} · {PROFILE.shortRole}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/about')}
-                    className="font-mono text-[#2563EB] dark:text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer py-0.5"
-                  >
-                    Full background →
-                  </button>
-                </div>
-              </div>
+              <SpatialPortraitStage
+                src={PROFILE.heroPortraitImage}
+                alt={PROFILE.heroPortraitAlt}
+                name={PROFILE.name}
+                role={PROFILE.shortRole}
+                onActionClick={() => onNavigate('/about')}
+                actionLabel="Experience & CV →"
+              />
             </div>
           </div>
 
@@ -209,14 +205,15 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   key={item.index}
                   type="button"
                   onClick={() => onNavigate(target)}
-                  className="group text-left p-4 rounded-xl bg-white/90 dark:bg-[#0D1117]/90 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8]/60 hover:bg-white dark:hover:bg-[#111827] backdrop-blur-xs transition-all duration-150 space-y-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  onPointerMove={handleCardSpotlight}
+                  className="card-spotlight surface-inner-rim group text-left p-4 rounded-xl bg-white/90 dark:bg-[#0D1117]/90 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8]/60 hover:bg-white dark:hover:bg-[#111827] backdrop-blur-xs transition-all duration-150 active:scale-[0.99] space-y-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
                   <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
                     <span className="text-[#2563EB] dark:text-[#38BDF8] font-semibold">
                       {item.index}. {item.label}
                     </span>
                     <ArrowUpRight
-                      className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#2563EB] dark:text-[#38BDF8] transition-opacity"
+                      className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#2563EB] dark:text-[#38BDF8] transition-all duration-150"
                       aria-hidden="true"
                     />
                   </div>
@@ -255,35 +252,69 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
         </div>
       </div>
 
-      {/* 01. Selected Work · Shipped Systems & Live Landing Page Previews */}
+      {/* 01. Featured Systems · Fewer, Deeper + 1-Click Access to All 9 Live Vercel Deployments */}
       <section className="py-12 sm:py-14">
         <div className="max-w-[1200px] mx-auto px-6 space-y-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                01. Shipped Systems · Live Landing Page Previews
+                01. Selected Work · Shipped Systems &amp; Live Previews
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight heading-gradient-primary [text-wrap:balance]">
-                Production builds you can inspect right now.
+                Problem, architecture, and live deployments.
               </h2>
               <p className="text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                Real deployed SaaS platforms, multi-role portals, and
-                marketplaces—rendered directly in scaled browser previews with
-                full architecture notes and interactive inspection.
+                Inspect featured systems with explicit outcomes and technical
+                tradeoffs, or expand all live Vercel landing page previews.
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('/work')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
-            >
-              <span>Full project index ({PROJECTS.length})</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div
+                role="tablist"
+                aria-label="Home project showcase scope"
+                className="flex items-center gap-1 p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={showcaseFilter === 'featured'}
+                  onClick={() => setShowcaseFilter('featured')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[34px] cursor-pointer ${
+                    showcaseFilter === 'featured'
+                      ? 'bg-[#090C11] text-white dark:bg-[#2563EB] shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-[#090C11] dark:hover:text-white'
+                  }`}
+                >
+                  Featured (4)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={showcaseFilter === 'all'}
+                  onClick={() => setShowcaseFilter('all')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[34px] cursor-pointer ${
+                    showcaseFilter === 'all'
+                      ? 'bg-[#090C11] text-white dark:bg-[#2563EB] shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-[#090C11] dark:hover:text-white'
+                  }`}
+                >
+                  All Live (9)
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('/work')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#090C11] hover:bg-[#2563EB] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
+              >
+                <span>Full index ({PROJECTS.length})</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          {/* Bento Row 1: Full-width Feature Card for Analytico 2.0 + Local Lab */}
+          {/* Spotlight Card: 01 Analytico 2.0 + Technical Challenge Depth */}
           <div className="rounded-2xl bg-[#090C11] text-slate-100 border border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-lg">
             <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
               <div className="space-y-3">
@@ -301,11 +332,18 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   {analytico.title} — {analytico.tagline}
                 </h3>
 
-                <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
-                  {analytico.summary} Separates 20 AI analytics agents from a
-                  deterministic Web Worker CSV engine with explicit 5 MB /
-                  20,000-row boundaries.
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  {analytico.summary}
                 </p>
+
+                <div className="p-3.5 rounded-xl bg-[#0D1117] border border-slate-800 space-y-1 text-xs">
+                  <div className="font-mono text-[#38BDF8] font-semibold">
+                    TECHNICAL CHALLENGE &amp; OUTCOME
+                  </div>
+                  <p className="text-slate-300 leading-relaxed">
+                    {analytico.caseStudy.outcome}
+                  </p>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
@@ -330,12 +368,12 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   onClick={() => onNavigate(`/work/${analytico.slug}`)}
                   className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer"
                 >
-                  <span>Case study →</span>
+                  <span>Read technical write-up →</span>
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-slate-800 aspect-[16/10] lg:aspect-auto lg:min-h-[290px]">
+            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-slate-800 aspect-[16/10] lg:aspect-auto lg:min-h-[310px]">
               {analytico.caseStudy.liveUrl ? (
                 <LiveSitePreview
                   project={analytico}
@@ -347,14 +385,18 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
             </div>
           </div>
 
-          {/* Bento Row 2: 9-Card Live Production Systems Showcase (8 Remaining Vercel Apps + Mist) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {liveShowcaseGrid.map((project) => (
+          {/* Featured 4 Cards (or Expanded All 9 Live Systems) */}
+          <div
+            className={`grid grid-cols-1 md:grid-cols-2 ${
+              showcaseFilter === 'all' ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+            } gap-5`}
+          >
+            {visibleCards.map((project) => (
               <article
                 key={project.id}
-                className="group bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8] rounded-2xl overflow-hidden flex flex-col transition-all duration-150 hover:-translate-y-0.5 shadow-xs"
+                onPointerMove={handleCardSpotlight}
+                className="card-spotlight surface-inner-rim group bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8] rounded-2xl overflow-hidden flex flex-col transition-all duration-150 hover:-translate-y-0.5 shadow-xs"
               >
-                {/* Live Landing Page Preview Frame */}
                 <div
                   onClick={() =>
                     project.caseStudy.liveUrl
@@ -380,7 +422,6 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   )}
                 </div>
 
-                {/* Card Copy & Hiring Signals */}
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
@@ -407,14 +448,17 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                       {project.tagline}
                     </p>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
-                      {project.summary}
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <span className="font-semibold text-[#090C11] dark:text-slate-100">
+                        Outcome:{' '}
+                      </span>
+                      {project.caseStudy.outcome}
                     </p>
                   </div>
 
                   <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                     <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
-                      {project.caseStudy.stack.slice(0, 3).join(' · ')}
+                      {project.caseStudy.stack.slice(0, 4).join(' · ')}
                     </div>
 
                     <div className="flex items-center justify-between gap-2 text-xs font-semibold">
@@ -423,7 +467,7 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                         onClick={() => onNavigate(`/work/${project.slug}`)}
                         className="inline-flex items-center gap-1 text-[#2563EB] dark:text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer"
                       >
-                        <span>Case study</span>
+                        <span>Problem → Case study</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
 
@@ -460,6 +504,35 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
               </article>
             ))}
           </div>
+
+          {/* Compact Additional Live Deployments Strip (visible in Featured mode so all 9 live URLs stay 1 click away) */}
+          {showcaseFilter === 'featured' && (
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-[#0D1117]/90 border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                5 MORE LIVE PRODUCTION PLATFORMS:
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
+                {moreLiveFive.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setPreviewProject(item)}
+                    className="inline-flex items-center gap-1 text-[#090C11] dark:text-slate-200 hover:text-[#2563EB] dark:hover:text-[#38BDF8] transition-colors cursor-pointer py-1"
+                  >
+                    <span>{item.title}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setShowcaseFilter('all')}
+                  className="font-mono text-[#2563EB] dark:text-[#38BDF8] hover:underline underline-offset-4 cursor-pointer py-1"
+                >
+                  Expand all previews →
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -526,8 +599,7 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   Interactive stack proof — click any tool to inspect details.
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Select a technology to open its verification modal and inspect
-                  production system usage.
+                  Select a technology to inspect where it runs in production.
                 </p>
               </div>
               <button
@@ -622,7 +694,8 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
                   key={note.id}
                   type="button"
                   onClick={() => onNavigate(`/notes#${note.id}`)}
-                  className="group text-left p-6 rounded-2xl bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8] flex flex-col justify-between gap-4 transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
+                  onPointerMove={handleCardSpotlight}
+                  className="card-spotlight surface-inner-rim group text-left p-6 rounded-2xl bg-white/95 dark:bg-[#0D1117]/95 border border-slate-200 dark:border-slate-800 hover:border-[#2563EB] dark:hover:border-[#38BDF8] flex flex-col justify-between gap-4 transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer"
                 >
                   <div className="space-y-2">
                     <div className="text-xs font-mono text-slate-500 dark:text-slate-400">

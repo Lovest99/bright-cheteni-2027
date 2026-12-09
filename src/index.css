@@ -53,17 +53,21 @@
 }
 
 .heading-gradient-accent {
-  background: linear-gradient(105deg, #1D4ED8 0%, #2563EB 54%, #0D9488 100%);
+  background: linear-gradient(105deg, #1D4ED8 0%, #2563EB 45%, #0D9488 78%, #1D4ED8 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: accentGradientShift 12s ease-in-out infinite;
 }
 
 .dark .heading-gradient-accent {
-  background: linear-gradient(105deg, #60A5FA 0%, #38BDF8 52%, #34D399 100%);
+  background: linear-gradient(105deg, #60A5FA 0%, #38BDF8 45%, #34D399 78%, #60A5FA 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: accentGradientShift 12s ease-in-out infinite;
 }
 
 /* Crisp midnight-to-cobalt gradient on explicit light cards */
@@ -79,6 +83,42 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Pointer-Tracked Subtle Card Spotlight Sheen */
+.card-spotlight {
+  position: relative;
+}
+
+.card-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(37, 99, 235, 0.075),
+    transparent 68%
+  );
+}
+
+.dark .card-spotlight::after {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(56, 189, 248, 0.11),
+    transparent 68%
+  );
+}
+
+.card-spotlight:hover::after {
+  opacity: 1;
+}
+
+.dark .surface-inner-rim {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* Architectural Drafting Grid + Tactile Grain Texture */
@@ -100,6 +140,15 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
+}
+
+@keyframes accentGradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes pageEnter {
@@ -149,8 +198,12 @@
   }
   .animate-marquee,
   .animate-page-enter,
-  .animate-caret {
+  .animate-caret,
+  .heading-gradient-accent {
     animation: none;
+  }
+  .card-spotlight::after {
+    display: none;
   }
 }
 

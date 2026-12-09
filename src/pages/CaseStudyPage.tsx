@@ -158,6 +158,14 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 </div>
                 <div>
                   <dt className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    OUTCOME
+                  </dt>
+                  <dd className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mt-1">
+                    {project.caseStudy.outcome}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-mono text-slate-500 dark:text-slate-400">
                     TOOLKIT
                   </dt>
                   <dd className="font-mono text-xs text-[#090C11] dark:text-slate-200 mt-1">
@@ -198,6 +206,18 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               <ProjectCardVisual project={project} />
             )}
           </div>
+
+          {/* Dedicated Technical Challenge Write-Up */}
+          {project.caseStudy.technicalChallenge && (
+            <div className="rounded-2xl bg-[#090C11] text-slate-100 border border-slate-800 p-6 sm:p-8 space-y-2.5 shadow-md">
+              <div className="text-xs font-mono text-[#38BDF8] font-semibold">
+                TECHNICAL CHALLENGE &amp; ENGINEERING TRADEOFF
+              </div>
+              <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-4xl">
+                {project.caseStudy.technicalChallenge}
+              </p>
+            </div>
+          )}
 
           {/* Interactive Architecture Switcher for Mist Corporate Services */}
           {project.id === 'mist-corporate' && (
@@ -314,9 +334,12 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
 
             <div className="p-6 sm:p-7 rounded-2xl bg-slate-100/90 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div className="text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold">
-                05. WHAT IS TRUE TODAY (RESULT &amp; BOUNDARIES)
+                05. CONCRETE OUTCOME &amp; BOUNDARIES
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm font-medium text-[#090C11] dark:text-slate-100 leading-relaxed">
+                {project.caseStudy.outcome}
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pt-1 border-t border-slate-200 dark:border-slate-800">
                 {project.caseStudy.truthAndBoundaries}
               </p>
             </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { ThemeMode } from '../hooks/useTheme';
 
@@ -26,6 +26,43 @@ export function Header({
   onToggleTheme,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const bar = progressBarRef.current;
+    if (!bar) return;
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reducedMotion) {
+      bar.style.transform = 'scaleX(0)';
+      return;
+    }
+
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    updateProgress();
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [pathname]);
 
   const isRouteActive = (path: string) => {
     if (path === '/work') return pathname.startsWith('/work');
@@ -34,6 +71,12 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 no-print bg-white/82 dark:bg-[#090C11]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
+      <div
+        ref={progressBarRef}
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-[#2563EB] via-[#0D9488] to-[#38BDF8] dark:from-[#38BDF8] dark:via-[#34D399] dark:to-[#60A5FA] pointer-events-none will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
+      />
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a

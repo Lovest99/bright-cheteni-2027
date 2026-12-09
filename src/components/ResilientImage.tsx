@@ -6,6 +6,7 @@ interface ResilientImageProps {
   alt: string;
   title?: string;
   className?: string;
+  loading?: 'eager' | 'lazy';
 }
 
 export function ResilientImage({
@@ -13,6 +14,7 @@ export function ResilientImage({
   alt,
   title,
   className = '',
+  loading = 'lazy',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -21,10 +23,10 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-slate-100 text-slate-500 p-6 text-center border border-slate-200 ${className}`}
+        className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-900 text-slate-500 p-6 text-center border border-slate-200 dark:border-slate-800 ${className}`}
       >
         <Layers className="w-6 h-6 text-slate-400 mb-2" aria-hidden="true" />
-        <span className="text-xs font-medium text-slate-600 max-w-xs">
+        <span className="text-xs font-medium text-slate-600 dark:text-slate-400 max-w-xs">
           {title || alt}
         </span>
       </div>
@@ -35,6 +37,8 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
