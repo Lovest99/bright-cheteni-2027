@@ -1,11 +1,62 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+:root {
+  --background: #F8FAFC;
+  --foreground: #090C11;
+  --card: #FFFFFF;
+  --card-foreground: #090C11;
+  --muted: #F1F5F9;
+  --muted-foreground: #475569;
+  --border: #E2E8F0;
+  --ring: #2563EB;
+  --primary: #090C11;
+  --primary-foreground: #FFFFFF;
+  --chart-1: #2563EB;
+  --chart-2: #0D9488;
+  --chart-3: #38BDF8;
+  --chart-4: #D97706;
+  --chart-5: #4F46E5;
+}
+
+.dark {
+  --background: #07090D;
+  --foreground: #F8FAFC;
+  --card: #0D1117;
+  --card-foreground: #F8FAFC;
+  --muted: #111827;
+  --muted-foreground: #94A3B8;
+  --border: #1E293B;
+  --ring: #38BDF8;
+  --primary: #2563EB;
+  --primary-foreground: #FFFFFF;
+  --chart-1: #38BDF8;
+  --chart-2: #34D399;
+  --chart-3: #60A5FA;
+  --chart-4: #F59E0B;
+  --chart-5: #818CF8;
+}
+
+@theme inline {
   --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 }
 
 @layer base {

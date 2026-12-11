@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { label: 'Product Lab', path: '/lab/analytico' },
   { label: 'Capabilities', path: '/capabilities' },
   { label: 'Engineering', path: '/engineering' },
+  { label: 'Testimonials', path: '/testimonials' },
   { label: 'About', path: '/about' },
 ];
 
@@ -77,7 +78,7 @@ export function Header({
         className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-[#2563EB] via-[#0D9488] to-[#38BDF8] dark:from-[#38BDF8] dark:via-[#34D399] dark:to-[#60A5FA] pointer-events-none will-change-transform"
         style={{ transform: 'scaleX(0)' }}
       />
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="/"
@@ -91,10 +92,10 @@ export function Header({
           Bright Cheteni
         </a>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
+        {/* Zone 2: Concise single-line text nav links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400"
+          className="hidden md:flex items-center gap-3.5 lg:gap-6 text-sm font-medium text-slate-600 dark:text-slate-400"
         >
           {NAV_LINKS.map((link) => {
             const active = isRouteActive(link.path);

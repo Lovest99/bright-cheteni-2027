@@ -31,6 +31,11 @@ const AboutPage = lazy(() =>
 const NotesPage = lazy(() =>
   import('./pages/NotesPage').then((m) => ({ default: m.NotesPage }))
 );
+const TestimonialsPage = lazy(() =>
+  import('./pages/TestimonialsPage').then((m) => ({
+    default: m.TestimonialsPage,
+  }))
+);
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
@@ -106,6 +111,9 @@ export default function App() {
     }
     if (pathname === '/notes') {
       return <NotesPage onNavigate={navigate} />;
+    }
+    if (pathname === '/testimonials') {
+      return <TestimonialsPage onNavigate={navigate} />;
     }
     if (pathname === '/contact') {
       return <ContactPage onOpenCV={() => setCvOpen(true)} />;

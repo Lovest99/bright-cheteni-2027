@@ -145,6 +145,13 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
                 About
               </a>
               <a
+                href="/testimonials"
+                onClick={(e) => handleLink(e, '/testimonials')}
+                className="hover:text-[#090C11] dark:hover:text-white transition-colors"
+              >
+                Testimonials &amp; References
+              </a>
+              <a
                 href="/notes"
                 onClick={(e) => handleLink(e, '/notes')}
                 className="hover:text-[#090C11] dark:hover:text-white transition-colors"

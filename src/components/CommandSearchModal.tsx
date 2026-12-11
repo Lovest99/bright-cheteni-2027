@@ -71,6 +71,13 @@ export function CommandSearchModal({
         onSelect: () => onNavigate('/about'),
       },
       {
+        id: 'page-testimonials',
+        group: 'Page',
+        title: 'Testimonials & 3D Delivery Globe',
+        subtitle: 'Client delivery outcomes, leadership accountability & references',
+        onSelect: () => onNavigate('/testimonials'),
+      },
+      {
         id: 'page-notes',
         group: 'Page',
         title: 'Field Notes',

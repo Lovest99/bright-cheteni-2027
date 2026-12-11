@@ -26,6 +26,8 @@ import { SpatialPortraitStage } from '../components/SpatialPortraitStage';
 import { TypewriterText } from '../components/TypewriterText';
 import { InteractiveToolkit } from '../components/InteractiveToolkit';
 import { SixCapabilitiesGrid } from '../components/SixCapabilitiesGrid';
+import { TestimonialGlobe } from '../components/TestimonialGlobe';
+import { PORTFOLIO_TESTIMONIALS } from '../data/testimonials';
 
 interface HomePageProps {
   onNavigate: (to: string) => void;
@@ -727,12 +729,45 @@ export function HomePage({ onNavigate, onOpenCV, onOpenSearch }: HomePageProps) 
             </div>
           </div>
 
+          {/* 04. Compact 29 Verified Google Reviews Interactive 3D Globe */}
+          <div className="pt-8 border-t border-slate-200/80 dark:border-slate-800">
+            <div className="p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0D1117]/90 backdrop-blur-md shadow-xs">
+              <TestimonialGlobe
+                items={PORTFOLIO_TESTIMONIALS}
+                eyebrow="04. 29 VERIFIED GOOGLE REVIEWS"
+                heading="What clients & engineering leaders say."
+                caption="Spin the globe, click any portrait pin, or browse reviewers below to read verified Google Reviews across 21 countries."
+                autoplay={true}
+                interval={4200}
+                size={360}
+                onOpenRoute={onNavigate}
+                labels={{
+                  previous: 'Previous testimonial',
+                  next: 'Next testimonial',
+                  pin: 'Read testimonial from',
+                  countSingular: 'review',
+                  countPlural: 'reviews',
+                }}
+                action={
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/testimonials')}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#090C11] dark:bg-[#2563EB] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] dark:hover:bg-[#3B82F6] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                  >
+                    <span>All 29 Google Reviews</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                }
+              />
+            </div>
+          </div>
+
           {/* Field Notes Teaser */}
           <div className="pt-12 border-t border-slate-200/80 dark:border-slate-800 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-xs font-mono text-[#2563EB] dark:text-[#38BDF8] font-semibold">
-                  04. Engineering Notes
+                  05. Engineering Notes
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold heading-gradient-primary">
                   How I reason about software boundaries.

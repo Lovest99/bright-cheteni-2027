@@ -70,6 +70,13 @@ function getMetaForPath(pathname: string): RouteMeta {
         'Short technical engineering notes covering inspectable analytics, privacy boundaries, and progressive compatibility.',
     };
   }
+  if (pathname === '/testimonials') {
+    return {
+      title: 'Testimonials, Delivery Record & References | Bright Cheteni',
+      description:
+        'Interactive 3D delivery globe, verified client engagement outcomes, leadership accountability, and interview reference channels for Bright Cheteni.',
+    };
+  }
   if (pathname === '/contact') {
     return {
       title: 'Contact & Remote Interviews | Bright Cheteni',
